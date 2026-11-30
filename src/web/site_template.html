@@ -1,0 +1,345 @@
+<title>Cycling Through Singapore's Heat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a field-report page. Header band with an infrared-style thermal ruler, then
+   sections in reading order: findings, photos, charts, tables, raw data. */
+:root {
+  --bg: #f4f6f3; --surface: #fcfcfb; --ink: #10201b; --ink2: #4a524e; --muted: #7c837e;
+  --grid: #e1e5df; --line: #d5dad3; --band: #e4e8e2;
+  --c-compact: #eb6834; --c-open: #2a78d6; --c-tree: #1baf7a; --skin: #e87ba4;
+  --t-early: #bfc4bc; --t-late: #17211d; --on-accent: #ffffff; --head: #10201b; --head-ink: #eef2ec;
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111513; --surface: #181d1a; --ink: #eef1ec; --ink2: #c1c8c2; --muted: #8b938d;
+  --grid: #29302c; --line: #323a35; --band: #242c27;
+  --c-compact: #d95926; --c-open: #3987e5; --c-tree: #199e70; --skin: #d55181;
+  --t-early: #4a524c; --t-late: #f0f3ee; --on-accent: #ffffff; --head: #0b0f0d; --head-ink: #eef2ec;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111513; --surface: #181d1a; --ink: #eef1ec; --ink2: #c1c8c2; --muted: #8b938d;
+  --grid: #29302c; --line: #323a35; --band: #242c27;
+  --c-compact: #d95926; --c-open: #3987e5; --c-tree: #199e70; --skin: #d55181;
+  --t-early: #4a524c; --t-late: #f0f3ee; --on-accent: #ffffff; --head: #0b0f0d; --head-ink: #eef2ec;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.hero { background: var(--head); color: var(--head-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem); padding-bottom: 1.5rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+h1 { font-family: var(--font-display); font-stretch: 85%; font-weight: 800; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1; margin: 0.4rem 0 0.6rem; text-wrap: balance; letter-spacing: -0.01em; }
+.sub { font-size: 1.15rem; max-width: 46rem; margin: 0; opacity: 0.92; }
+.byline { margin-top: 1rem; font-size: 0.95rem; opacity: 0.85; }
+.ruler { margin-top: 1.2rem; background: var(--surface); border-radius: 10px; padding: 0.6rem 0.8rem 0.2rem; color: var(--ink); }
+.ruler-cap { font-size: 0.85rem; color: var(--ink2); margin: 0 0 0.2rem; }
+main { padding-block: 2rem 4rem; display: grid; gap: 3rem; }
+section { display: grid; gap: 1rem; min-width: 0; }
+h2 { font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: 1.7rem; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lead { font-size: 1.08rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; display: grid; gap: 0.2rem; align-content: start; }
+.tile .big { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tile .big.heat { color: var(--c-compact); }
+.tile .lbl { font-size: 0.92rem; color: var(--ink2); }
+.tile .src { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; min-width: 0; display: grid; gap: 0.6rem; }
+.cap { font-size: 0.88rem; color: var(--ink2); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.88rem; color: var(--ink2); align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend .ramp { width: 70px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--t-early), var(--t-late)); display: inline-block; vertical-align: -1px; margin: 0 6px; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.photo { margin: 0; display: grid; gap: 0.4rem; }
+.photo .slot { aspect-ratio: 4 / 3; max-width: 100%; border: 2px dashed var(--line); border-radius: 10px; display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; text-align: center; padding: 1rem; background: var(--surface); }
+.photo img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: 10px; }
+.photo figcaption { font-size: 0.88rem; color: var(--ink2); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.7rem; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-weight: 600; color: var(--ink2); background: var(--band); position: sticky; top: 0; }
+td.l, th.l { text-align: left; }
+tbody tr:last-child td { border-bottom: none; }
+td .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.mono { font-family: var(--font-mono); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { font: inherit; font-size: 0.88rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip:focus-visible, button:focus-visible { outline: 3px solid var(--c-open); outline-offset: 2px; }
+.btn { font: inherit; font-size: 0.88rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 8px; padding: 0.35rem 0.9rem; cursor: pointer; margin-left: auto; }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; max-width: 72ch; }
+.refs li { font-size: 0.92rem; }
+.note { font-size: 0.85rem; color: var(--muted); }
+#ruler, #box, #route { overflow-x: auto; }
+#ruler svg { min-width: 680px; }
+#box svg, #route svg { min-width: 760px; }
+.chart-tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 0.82rem; line-height: 1.4; padding: 0.4rem 0.6rem; border-radius: 6px; max-width: 260px; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 3rem; font-size: 0.88rem; color: var(--ink2); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AGU Annual Meeting 2026 · Student poster · Data and methods</div>
+    <h1>Cycling Through Singapore's Heat</h1>
+    <p class="sub">A student investigation of Local Climate Zones and urban surface temperatures: 14 stops on one bicycle loop, ridden on six mornings.</p>
+    <div class="byline">Saksham Singh · ACS (International), Singapore</div>
+    <div class="ruler">
+      <p class="ruler-cap">Mean paved surface temperature of each Local Climate Zone class (n = 12 readings each), with mean skin temperature for comparison. Numbers are LCZ codes; A is Dense Tree and S is skin.</p>
+      <div id="ruler"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="s-find">
+    <h2 id="s-find">Key findings</h2>
+    <div class="tiles" id="tiles"></div>
+    <p class="note">95% intervals use Welch's t on the 12 readings per class. Readings come from only 2 stops per class (1 site for Dense Tree), so these intervals are optimistic.</p>
+  </section>
+
+  <section aria-labelledby="s-photos">
+    <h2 id="s-photos">Fieldwork</h2>
+    <p>Photos from the six rides: the bicycle set-up, the infrared thermometer in use, and the sites in each Local Climate Zone.</p>
+    <div class="photos" id="photos"></div>
+  </section>
+
+  <section aria-labelledby="s-method">
+    <h2 id="s-method">Question and method</h2>
+    <p class="lead"><b>Research question:</b> How do paved, wall, soil and skin temperatures differ between Local Climate Zone classes in North-East and East Singapore between 07:50 and 12:20?</p>
+    <div class="two">
+      <div class="card">
+        <h3>Why ride?</h3>
+        <p>Fixed weather stations and interpolated maps describe the air between buildings. They miss what a pedestrian actually stands next to. Gottkehaskamp et al. (2025) used thermal walks on the NUS campus to check high-resolution microclimate maps against street-level measurements, and name shade and solar radiation as the main drivers of local heat. This study adapts the idea to a bicycle: one fixed loop, repeated on six mornings, measuring the surfaces that radiate heat onto a person.</p>
+      </div>
+      <div class="card">
+        <h3>Design</h3>
+        <ul>
+          <li>14 stops at 13 sites on one loop, 07:50–12:20. Coney Island is both the start and the end.</li>
+          <li>Six repeat rides on <span id="dates"></span>, same route and timetable each day.</li>
+          <li>Hand-held infrared thermometer: average paved, wall and soil surface temperature at each stop, plus exposed skin.</li>
+          <li>7 Local Climate Zone classes (Stewart &amp; Oke, 2012), 2 stops per class, giving 12 readings per class and 84 per variable.</li>
+          <li>Descriptive statistics: mean, median, IQR with 1.5 × IQR fences, sample SD (n − 1), CV, correlation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-box">
+    <h2 id="s-box">Surface temperature by site type</h2>
+    <div class="card">
+      <div class="legend"><span><i style="background:var(--c-compact)"></i>Compact</span><span><i style="background:var(--c-open)"></i>Open</span><span><i style="background:var(--c-tree)"></i>Dense tree</span><span>Dots: each reading, 08:00<span class="ramp"></span>12:20</span></div>
+      <div id="box"></div>
+      <p class="cap">Boxes show the median and IQR (IB quartile method). Whiskers reach the furthest reading inside the 1.5 × IQR fences. Hover over a dot for its stop, day and time.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-route">
+    <h2 id="s-route">Along the route</h2>
+    <div class="card">
+      <div id="route"></div>
+      <p class="cap">Paved surface temperature at each stop in visiting order. The line is the mean of six rides and the shaded band is the lowest to highest reading. Stop numbers match the route map on the poster.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-skin">
+    <h2 id="s-skin">Surfaces against skin, and the time-of-day check</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Surfaces vary about 8× more than skin</h3>
+        <div id="cv"></div>
+        <p class="cap" id="cv-cap"></p>
+      </div>
+      <div class="card">
+        <h3>Same site, start against end of the loop</h3>
+        <div id="coney"></div>
+        <p class="cap" id="coney-cap"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-stats">
+    <h2 id="s-stats">Summary statistics</h2>
+    <div class="chips" role="group" aria-label="Variable">
+      <button class="chip" id="v-paved" aria-pressed="true" data-v="Paved">Paved</button>
+      <button class="chip" id="v-wall" aria-pressed="false" data-v="Wall">Wall</button>
+      <button class="chip" id="v-soil" aria-pressed="false" data-v="Soil">Soil</button>
+      <button class="chip" id="v-body" aria-pressed="false" data-v="Body">Skin</button>
+    </div>
+    <div class="tbl"><table id="stats"></table></div>
+    <p class="note">All values in °C except CV. n = 12 per class. SD is the sample standard deviation (n − 1).</p>
+    <h3>Differences from the Dense Tree site</h3>
+    <div class="tbl"><table id="contrasts"></table></div>
+    <h3>Time of day</h3>
+    <div class="tbl"><table id="timetbl"></table></div>
+    <p class="note">Within-class values: each reading minus its class mean, correlated with time of day. Time is tied to the stop within each class, so these slopes mix time and site effects. Coney Island is the only same-site comparison.</p>
+  </section>
+
+  <section aria-labelledby="s-clean">
+    <h2 id="s-clean">Data cleaning log</h2>
+    <div class="tbl"><table>
+      <thead><tr><th class="l">Issue</th><th class="l">Decision</th><th class="l">Reason</th></tr></thead>
+      <tbody>
+        <tr><td class="l">Missing values, duplicate rows, impossible values</td><td class="l">None found; all 84 rows kept</td><td class="l">Checked every sheet</td></tr>
+        <tr><td class="l">SIT Campus and Hougang Bus Depot both labelled “Open Mid #2”</td><td class="l">Both kept as Open Mid stops</td><td class="l">Two genuine sites in the same class</td></tr>
+        <tr><td class="l">Coney Island measured twice (07:50 and 12:20)</td><td class="l">Both kept as the Dense Tree stops</td><td class="l">The loop starts and ends there; doubles as a time-of-day check</td></tr>
+        <tr><td class="l">5 surface readings outside the 1.5 × IQR fences</td><td class="l">All kept</td><td class="l">Each within 0.7 °C of its fence; class IQRs are narrow (down to 0.23 °C)</td></tr>
+        <tr><td class="l">Rows not in time order in the spreadsheet</td><td class="l">Sorted by time</td><td class="l">No values changed</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="s-raw">
+    <h2 id="s-raw">Raw data</h2>
+    <div class="chips" role="group" aria-label="Day filter" id="dayChips"></div>
+    <div class="tbl" style="max-height: 520px; overflow-y: auto;"><table id="raw"></table></div>
+    <p class="note">Values are the averages recorded at each stop, in °C. Stop numbers are the visiting order.</p>
+  </section>
+
+  <section aria-labelledby="s-lim">
+    <h2 id="s-lim">Limitations and next steps</h2>
+    <div class="two">
+      <div class="card"><h3>Limitations</h3><ul>
+        <li>Only two stops per class, and the Dense Tree class is one site visited twice, so differences between sites can look like differences between classes.</li>
+        <li>The fixed timetable links each stop to a time of day. Coney Island warmed about 0.43 °C per hour.</li>
+        <li>Surface temperature only: no air temperature, humidity, wind or radiation. Asphalt, concrete and soil emit heat differently, which affects infrared readings.</li>
+        <li>Mornings only, on six days, without a weather record for each ride.</li>
+      </ul></div>
+      <div class="card"><h3>Next steps</h3><ul>
+        <li>Ride the loop in reverse on alternate days to separate place from time.</li>
+        <li>Add an air-temperature logger and record cloud cover for each ride.</li>
+        <li>Visit more stops per class and test the class differences formally (one-way ANOVA or Kruskal–Wallis).</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-ref">
+    <h2 id="s-ref">References</h2>
+    <ul class="refs">
+      <li>Gottkehaskamp, B. G., Ignatius, M., Lim, J., Fujiwara, K., Hepf, C., Biljecki, F., &amp; Miller, C. (2025). <i>Walking the heat: why thermal walks matter for high resolution microclimate mapping.</i> Preprint, submitted to CISBAT (Journal of Physics: Conference Series).</li>
+      <li>Stewart, I. D., &amp; Oke, T. R. (2012). Local Climate Zones for urban temperature studies. <i>Bulletin of the American Meteorological Society, 93</i>(12), 1879–1900.</li>
+      <li>Royal Meteorological Society, MetLink. <i>Urban heat island: introduction</i> (fieldwork resource). metlink.org/fieldwork-resource/urban-heat-island-introduction</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">Statistics and figures produced in Python (pandas, SciPy); key values checked by hand and on a TI-84. Drafting and layout assisted by AI (Claude).</div></footer>
+
+<script>
+/*__CHARTS__*/
+</script>
+<script>
+var DATA = /*__DATA__*/;
+(function () {
+  "use strict";
+  var H = window.HeatCharts;
+  function f(v, d) { return v.toFixed(d === undefined ? 1 : d); }
+  function dot(lcz) { return '<span class="dot" style="background:var(--c-' + H.groupOf(lcz) + ')"></span>'; }
+
+  document.getElementById("dates").textContent = DATA.dates_text;
+
+  var con = DATA.contrasts, cv = DATA.cv_all;
+  var tiles = [
+    ["+" + f(con["Compact High vs Dense Tree|Paved"].diff) + " °C", "Paved surfaces at compact high-rise sites were hotter than at the dense-tree site", "95% CI " + f(con["Compact High vs Dense Tree|Paved"].lo) + "–" + f(con["Compact High vs Dense Tree|Paved"].hi) + " · d = " + f(con["Compact High vs Dense Tree|Paved"].d), true],
+    ["+" + f(con["Compact Low vs Dense Tree|Paved"].diff) + " °C", "Compact low-rise sites, paved surfaces, against the dense-tree site", "95% CI " + f(con["Compact Low vs Dense Tree|Paved"].lo) + "–" + f(con["Compact Low vs Dense Tree|Paved"].hi), true],
+    [f(cv.Body) + " %", "CV of skin temperature, against " + f(cv.Wall) + "–" + f(cv.Paved) + " % for surfaces", "84 readings each", false],
+    ["+" + f(DATA.time.coney.slope, 2) + " °C/h", "Warming at Coney Island between the start and end of the loop", "r = " + f(DATA.time.coney.r, 2) + ", warmer on all 6 days", false]
+  ];
+  document.getElementById("tiles").innerHTML = tiles.map(function (t) {
+    return '<div class="tile"><div class="big' + (t[3] ? " heat" : "") + '">' + t[0] + '</div><div class="lbl">' + t[1] + '</div><div class="src">' + t[2] + '</div></div>';
+  }).join("");
+
+  document.getElementById("photos").innerHTML = DATA.photos.map(function (p) {
+    var media = p.src ? '<img src="' + p.src + '" alt="' + p.caption + '">' : '<div class="slot">Photo to be added</div>';
+    return '<figure class="photo">' + media + '<figcaption>' + p.caption + '</figcaption></figure>';
+  }).join("");
+
+  document.getElementById("cv-cap").textContent = "CV = s ÷ x̄ × 100 for all 84 readings. Across the seven classes, mean skin temperature spans only " + f(DATA.range_of_class_means.Body, 2) + " °C, while mean paved temperature spans " + f(DATA.range_of_class_means.Paved, 1) + " °C.";
+  document.getElementById("coney-cap").textContent = "Paved temperature at Coney Island at 07:50 and 12:20 on each of the six days (thin lines) and on average (thick line). Compact High and Dense Tree were visited at the same average time (10:00 and 10:05), so the headline gap is not explained by timing.";
+
+  function drawCharts() {
+    H.thermalRuler(document.getElementById("ruler"), DATA.ruler, { id: "s" });
+    H.boxPlots(document.getElementById("box"), DATA);
+    H.routeProfile(document.getElementById("route"), DATA.route);
+    H.cvBars(document.getElementById("cv"), DATA.cv_all);
+    H.coneySlope(document.getElementById("coney"), DATA.coney_rows, DATA.time.coney);
+  }
+  drawCharts();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCharts);
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawCharts); } catch (e) {}
+  new MutationObserver(drawCharts).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  H.tooltips(document.body);
+
+  function statsTable(v) {
+    var rows = DATA.order.map(function (lcz) {
+      var c = DATA.classes[lcz], s = c.stats[v];
+      return "<tr><td class='l'>" + dot(lcz) + lcz + "</td><td class='mono'>" + c.code + "</td><td>" + f(s.mean, 2) + "</td><td>" + f(s.sd, 2) + "</td><td>" + f(s.median, 2) + "</td><td>" + f(s.q1, 2) + "</td><td>" + f(s.q3, 2) + "</td><td>" + f(s.q3 - s.q1, 2) + "</td><td>" + f(s.min, 2) + "</td><td>" + f(s.max, 2) + "</td><td>" + f(s.cv, 1) + " %</td></tr>";
+    }).join("");
+    document.getElementById("stats").innerHTML = "<thead><tr><th class='l'>Class</th><th>LCZ</th><th>Mean</th><th>SD</th><th>Median</th><th>Q₁</th><th>Q₃</th><th>IQR</th><th>Min</th><th>Max</th><th>CV</th></tr></thead><tbody>" + rows + "</tbody>";
+  }
+  statsTable("Paved");
+  document.querySelectorAll("[data-v]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-v]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      statsTable(b.getAttribute("data-v"));
+    });
+  });
+
+  var names = { Paved: "Paved", Wall: "Wall", Soil: "Soil", Body: "Skin" };
+  document.getElementById("contrasts").innerHTML = "<thead><tr><th class='l'>Comparison</th><th class='l'>Variable</th><th>Difference</th><th>95% CI</th><th>Cohen's d</th></tr></thead><tbody>" +
+    Object.keys(con).map(function (k) {
+      var p = k.split("|"), c = con[k];
+      return "<tr><td class='l'>" + p[0] + "</td><td class='l'>" + names[p[1]] + "</td><td>+" + f(c.diff, 2) + "</td><td>" + f(c.lo, 2) + " to " + f(c.hi, 2) + "</td><td>" + f(c.d, 1) + "</td></tr>";
+    }).join("") + "</tbody>";
+
+  var t = DATA.time;
+  document.getElementById("timetbl").innerHTML = "<thead><tr><th class='l'>Test</th><th>r</th><th>Slope (°C/h)</th><th>p</th></tr></thead><tbody>" +
+    "<tr><td class='l'>Coney Island, paved (same site, n = 12)</td><td>" + f(t.coney.r, 3) + "</td><td>" + f(t.coney.slope, 3) + "</td><td>" + (t.coney.p < 0.001 ? "< 0.001" : f(t.coney.p, 3)) + "</td></tr>" +
+    ["Paved", "Wall", "Soil", "Body"].map(function (v) {
+      return "<tr><td class='l'>Within-class, " + names[v].toLowerCase() + " (n = 84)</td><td>" + f(t[v].r, 3) + "</td><td>" + f(t[v].slope, 3) + "</td><td>" + (t[v].p < 0.001 ? "< 0.001" : f(t[v].p, 3)) + "</td></tr>";
+    }).join("") + "</tbody>";
+
+  var chips = document.getElementById("dayChips"), day = 0;
+  var labels = ["All days"].concat([1, 2, 3, 4, 5, 6].map(function (d) { return "Day " + d + " · " + DATA.date_of[d]; }));
+  chips.innerHTML = labels.map(function (l, i) {
+    return '<button class="chip" id="day-' + i + '" data-day="' + i + '" aria-pressed="' + (i === 0) + '">' + l + "</button>";
+  }).join("") + '<button class="btn" id="copyCsv">Copy CSV</button>';
+  function rawTable() {
+    var rows = DATA.raw.filter(function (r) { return !day || r.day === day; });
+    document.getElementById("raw").innerHTML = "<thead><tr><th>Day</th><th class='l'>Date</th><th>Time</th><th>Stop</th><th class='l'>Site</th><th class='l'>Class</th><th>Paved</th><th>Wall</th><th>Soil</th><th>Skin</th></tr></thead><tbody>" +
+      rows.map(function (r) {
+        return "<tr><td>" + r.day + "</td><td class='l'>" + r.date + "</td><td class='mono'>" + r.time + "</td><td>" + r.order + "</td><td class='l'>" + r.stop + "</td><td class='l'>" + dot(r.lcz) + r.lcz + "</td><td>" + f(r.paved, 2) + "</td><td>" + f(r.wall, 2) + "</td><td>" + f(r.soil, 2) + "</td><td>" + f(r.body, 2) + "</td></tr>";
+      }).join("") + "</tbody>";
+  }
+  rawTable();
+  chips.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-day]");
+    if (!b) return;
+    day = Number(b.getAttribute("data-day"));
+    chips.querySelectorAll("[data-day]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    rawTable();
+  });
+  document.getElementById("copyCsv").addEventListener("click", function () {
+    var btn = this;
+    var csv = "day,date,time,stop_order,site,lcz,paved_C,wall_C,soil_C,skin_C\n" + DATA.raw.map(function (r) {
+      return [r.day, r.date, r.time, r.order, '"' + r.stop + '"', r.lcz, r.paved, r.wall, r.soil, r.body].join(",");
+    }).join("\n");
+    function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = "Copy CSV"; }, 2000); }
+    try {
+      navigator.clipboard.writeText(csv).then(function () { done("Copied"); }, function () { fallback(); });
+    } catch (e) { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = csv; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done("Copied"); } catch (e2) { done("Select and copy manually"); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>

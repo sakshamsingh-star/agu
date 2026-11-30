@@ -1,0 +1,85 @@
+Day,Date,Time,Stop,StopType,LCZ,Paved,Wall,Soil,Body
+1,15,07:50:00,Coney Island,Dense Tree #1,Dense Tree,26.2,26.4,26.3,35.3
+1,15,08:00:00,SIT Campus,Open Mid #2,Open Mid,26.55,27.55,26.85,36.35
+1,15,08:10:00,PUB Site,Open Low #3,Open Low,26.95,27.8,26.75,36.25
+1,15,08:35:00,Twin Waterfalls,Compact Mid #4,Compact Mid,27.25,27.4,27.45,36.48
+1,15,09:10:00,Regentville,Compact High #5,Compact High,35.35,34.7,34.4,36.3
+1,15,09:40:00,Union House,Compact Low #6,Compact Low,29.45,29.15,28.88,36.1
+1,15,09:50:00,178C,Open High #7,Open High,28.75,27.78,27.5,36.52
+1,15,10:00:00,JTC industrial City,Open Low #8,Open Low,26.95,27.7,27.95,36.15
+1,15,10:30:00,UWC,Compact Mid #9,Compact Mid,28.9,27.99,29.55,36.5
+1,15,10:50:00,IKEA,Compact High #10,Compact High,33.65,32.75,33.62,36.55
+1,15,11:30:00,Hougang Bus Depot,Open Mid #2,Open Mid,26.6,27.55,26.85,36.38
+1,15,11:50:00,Tampines Drive,Compact Low #11,Compact Low,31.1,31.3,31.0,36.65
+1,15,12:00:00,656A,Open High #12,Open High,28.1,27.68,27.0,36.28
+1,15,12:20:00,Coney Island,Dense Tree #13,Dense Tree,28.75,28.63,28.22,36.45
+2,16,07:50:00,Coney Island,Dense Tree #1,Dense Tree,27.18,27.77,26.2,35.44
+2,16,08:00:00,SIT Campus,Open Mid #2,Open Mid,26.55,26.95,26.65,36.27
+2,16,08:10:00,PUB Site,Open Low #3,Open Low,27.14,27.54,26.59,37.13
+2,16,08:35:00,Twin Waterfalls,Compact Mid #4,Compact Mid,26.71,26.92,27.2,36.19
+2,16,09:10:00,Regentville,Compact High #5,Compact High,35.9,34.95,34.42,36.51
+2,16,09:40:00,Union House,Compact Low #6,Compact Low,30.06,28.77,29.23,36.91
+2,16,09:50:00,178C,Open High #7,Open High,28.71,26.93,27.15,36.71
+2,16,10:00:00,JTC industrial City,Open Low #8,Open Low,26.67,28.07,27.99,36.16
+2,16,10:30:00,UWC,Compact Mid #9,Compact Mid,28.77,27.91,29.77,36.49
+2,16,10:50:00,IKEA,Compact High #10,Compact High,33.5,32.95,33.52,36.46
+2,16,11:30:00,Hougang Bus Depot,Open Mid #2,Open Mid,26.58,27.89,26.93,36.92
+2,16,11:50:00,Tampines Drive,Compact Low #11,Compact Low,31.41,31.44,31.75,37.13
+2,16,12:00:00,656A,Open High #12,Open High,27.88,27.61,27.07,36.11
+2,16,12:20:00,Coney Island,Dense Tree #13,Dense Tree,28.08,28.34,28.59,36.22
+3,17,07:50:00,Coney Island,Dense Tree #1,Dense Tree,26.3,26.52,25.64,35.56
+3,17,08:00:00,SIT Campus,Open Mid #2,Open Mid,25.89,27.49,27.12,35.8
+3,17,08:10:00,PUB Site,Open Low #3,Open Low,27.74,27.55,27.31,36.29
+3,17,08:35:00,Twin Waterfalls,Compact Mid #4,Compact Mid,26.92,27.08,27.3,36.6
+3,17,09:10:00,Regentville,Compact High #5,Compact High,35.56,34.8,35.34,36.36
+3,17,09:40:00,Union House,Compact Low #6,Compact Low,31.09,29.43,29.3,36.61
+3,17,09:50:00,178C,Open High #7,Open High,29.16,27.15,28.15,36.32
+3,17,10:00:00,JTC industrial City,Open Low #8,Open Low,27.11,27.14,27.88,35.67
+3,17,10:30:00,UWC,Compact Mid #9,Compact Mid,28.15,28.27,29.83,36.75
+3,17,10:50:00,IKEA,Compact High #10,Compact High,33.43,33.12,34.37,36.81
+3,17,11:30:00,Hougang Bus Depot,Open Mid #2,Open Mid,25.72,27.27,26.9,36.3
+3,17,11:50:00,Tampines Drive,Compact Low #11,Compact Low,31.19,31.19,31.3,37.22
+3,17,12:00:00,656A,Open High #12,Open High,27.91,27.96,26.25,36.63
+3,17,12:20:00,Coney Island,Dense Tree #13,Dense Tree,29.82,28.61,28.37,35.83
+4,18,07:50:00,Coney Island,Dense Tree #1,Dense Tree,27.44,27.14,26.12,35.77
+4,18,08:00:00,SIT Campus,Open Mid #2,Open Mid,26.35,27.06,27.23,36.13
+4,18,08:10:00,PUB Site,Open Low #3,Open Low,27.32,27.64,27.42,36.74
+4,18,08:35:00,Twin Waterfalls,Compact Mid #4,Compact Mid,26.92,27.4,27.66,36.89
+4,18,09:10:00,Regentville,Compact High #5,Compact High,35.7,35.12,34.95,36.52
+4,18,09:40:00,Union House,Compact Low #6,Compact Low,30.17,29.71,29.42,36.14
+4,18,09:50:00,178C,Open High #7,Open High,29.01,27.45,27.88,36.62
+4,18,10:00:00,JTC industrial City,Open Low #8,Open Low,27.1,27.88,27.71,36.33
+4,18,10:30:00,UWC,Compact Mid #9,Compact Mid,28.52,27.83,28.94,36.77
+4,18,10:50:00,IKEA,Compact High #10,Compact High,33.25,33.2,34.09,36.82
+4,18,11:30:00,Hougang Bus Depot,Open Mid #2,Open Mid,26.9,27.41,27.06,36.71
+4,18,11:50:00,Tampines Drive,Compact Low #11,Compact Low,31.63,31.72,31.59,36.88
+4,18,12:00:00,656A,Open High #12,Open High,27.55,28.01,27.12,36.47
+4,18,12:20:00,Coney Island,Dense Tree #13,Dense Tree,28.22,28.47,28.13,36.9
+5,19,07:50:00,Coney Island,Dense Tree #1,Dense Tree,27.0,26.23,25.63,35.54
+5,19,08:00:00,SIT Campus,Open Mid #2,Open Mid,27.63,26.17,26.74,36.21
+5,19,08:10:00,PUB Site,Open Low #3,Open Low,26.46,27.18,26.9,36.05
+5,19,08:35:00,Twin Waterfalls,Compact Mid #4,Compact Mid,28.32,27.31,27.4,36.49
+5,19,09:10:00,Regentville,Compact High #5,Compact High,35.08,34.89,35.37,36.2
+5,19,09:40:00,Union House,Compact Low #6,Compact Low,29.93,29.31,28.73,36.08
+5,19,09:50:00,178C,Open High #7,Open High,28.27,27.62,26.81,36.81
+5,19,10:00:00,JTC industrial City,Open Low #8,Open Low,26.77,27.88,28.01,36.87
+5,19,10:30:00,UWC,Compact Mid #9,Compact Mid,29.02,28.04,29.89,36.56
+5,19,10:50:00,IKEA,Compact High #10,Compact High,33.07,32.37,33.29,37.12
+5,19,11:30:00,Hougang Bus Depot,Open Mid #2,Open Mid,26.67,27.21,26.59,36.47
+5,19,11:50:00,Tampines Drive,Compact Low #11,Compact Low,31.17,31.76,31.49,36.82
+5,19,12:00:00,656A,Open High #12,Open High,27.82,26.93,26.36,36.14
+5,19,12:20:00,Coney Island,Dense Tree #13,Dense Tree,28.21,29.28,28.91,36.39
+6,20,07:50:00,Coney Island,Dense Tree #1,Dense Tree,26.0,26.2,26.2,35.27
+6,20,08:00:00,SIT Campus,Open Mid #2,Open Mid,26.47,27.43,26.73,36.4
+6,20,08:10:00,PUB Site,Open Low #3,Open Low,26.83,27.77,26.63,36.3
+6,20,08:35:00,Twin Waterfalls,Compact Mid #4,Compact Mid,27.1,27.27,27.37,36.53
+6,20,09:10:00,Regentville,Compact High #5,Compact High,35.5,34.93,34.57,36.23
+6,20,09:40:00,Union House,Compact Low #6,Compact Low,29.6,29.37,28.97,36.17
+6,20,09:50:00,178C,Open High #7,Open High,28.87,27.6,27.43,36.47
+6,20,10:00:00,JTC industrial City,Open Low #8,Open Low,26.8,27.5,27.9,36.2
+6,20,10:30:00,UWC,Compact Mid #9,Compact Mid,28.77,27.93,29.67,36.53
+6,20,10:50:00,IKEA,Compact High #10,Compact High,33.5,32.63,33.77,36.5
+6,20,11:30:00,Hougang Bus Depot,Open Mid #2,Open Mid,26.47,27.43,26.73,36.4
+6,20,11:50:00,Tampines Drive,Compact Low #11,Compact Low,31.33,31.47,31.13,36.6
+6,20,12:00:00,656A,Open High #12,Open High,28.0,27.57,26.93,36.3
+6,20,12:20:00,Coney Island,Dense Tree #13,Dense Tree,28.6,28.57,28.13,36.5

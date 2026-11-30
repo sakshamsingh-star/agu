@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycling Through Singapore's Heat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a field-report page. Header band with an infrared-style thermal ruler, then
+   sections in reading order: findings, photos, charts, tables, raw data. */
+:root {
+  --bg: #f4f6f3; --surface: #fcfcfb; --ink: #10201b; --ink2: #4a524e; --muted: #7c837e;
+  --grid: #e1e5df; --line: #d5dad3; --band: #e4e8e2;
+  --c-compact: #eb6834; --c-open: #2a78d6; --c-tree: #1baf7a; --skin: #e87ba4;
+  --t-early: #bfc4bc; --t-late: #17211d; --on-accent: #ffffff; --head: #10201b; --head-ink: #eef2ec;
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111513; --surface: #181d1a; --ink: #eef1ec; --ink2: #c1c8c2; --muted: #8b938d;
+  --grid: #29302c; --line: #323a35; --band: #242c27;
+  --c-compact: #d95926; --c-open: #3987e5; --c-tree: #199e70; --skin: #d55181;
+  --t-early: #4a524c; --t-late: #f0f3ee; --on-accent: #ffffff; --head: #0b0f0d; --head-ink: #eef2ec;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111513; --surface: #181d1a; --ink: #eef1ec; --ink2: #c1c8c2; --muted: #8b938d;
+  --grid: #29302c; --line: #323a35; --band: #242c27;
+  --c-compact: #d95926; --c-open: #3987e5; --c-tree: #199e70; --skin: #d55181;
+  --t-early: #4a524c; --t-late: #f0f3ee; --on-accent: #ffffff; --head: #0b0f0d; --head-ink: #eef2ec;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.hero { background: var(--head); color: var(--head-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem); padding-bottom: 1.5rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+h1 { font-family: var(--font-display); font-stretch: 85%; font-weight: 800; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1; margin: 0.4rem 0 0.6rem; text-wrap: balance; letter-spacing: -0.01em; }
+.sub { font-size: 1.15rem; max-width: 46rem; margin: 0; opacity: 0.92; }
+.byline { margin-top: 1rem; font-size: 0.95rem; opacity: 0.85; }
+.ruler { margin-top: 1.2rem; background: var(--surface); border-radius: 10px; padding: 0.6rem 0.8rem 0.2rem; color: var(--ink); }
+.ruler-cap { font-size: 0.85rem; color: var(--ink2); margin: 0 0 0.2rem; }
+main { padding-block: 2rem 4rem; display: grid; gap: 3rem; }
+section { display: grid; gap: 1rem; min-width: 0; }
+h2 { font-family: var(--font-display); font-stretch: 90%; font-weight: 700; font-size: 1.7rem; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 650; font-size: 1.15rem; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lead { font-size: 1.08rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; display: grid; gap: 0.2rem; align-content: start; }
+.tile .big { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tile .big.heat { color: var(--c-compact); }
+.tile .lbl { font-size: 0.92rem; color: var(--ink2); }
+.tile .src { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; min-width: 0; display: grid; gap: 0.6rem; }
+.cap { font-size: 0.88rem; color: var(--ink2); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.88rem; color: var(--ink2); align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend .ramp { width: 70px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--t-early), var(--t-late)); display: inline-block; vertical-align: -1px; margin: 0 6px; }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.photo { margin: 0; display: grid; gap: 0.4rem; }
+.photo .slot { aspect-ratio: 4 / 3; max-width: 100%; border: 2px dashed var(--line); border-radius: 10px; display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; text-align: center; padding: 1rem; background: var(--surface); }
+.photo img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: 10px; }
+.photo figcaption { font-size: 0.88rem; color: var(--ink2); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.7rem; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { font-weight: 600; color: var(--ink2); background: var(--band); position: sticky; top: 0; }
+td.l, th.l { text-align: left; }
+tbody tr:last-child td { border-bottom: none; }
+td .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.mono { font-family: var(--font-mono); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { font: inherit; font-size: 0.88rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip:focus-visible, button:focus-visible { outline: 3px solid var(--c-open); outline-offset: 2px; }
+.btn { font: inherit; font-size: 0.88rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 8px; padding: 0.35rem 0.9rem; cursor: pointer; margin-left: auto; }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; max-width: 72ch; }
+.refs li { font-size: 0.92rem; }
+.note { font-size: 0.85rem; color: var(--muted); }
+#ruler, #box, #route { overflow-x: auto; }
+#ruler svg { min-width: 680px; }
+#box svg, #route svg { min-width: 760px; }
+.chart-tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 0.82rem; line-height: 1.4; padding: 0.4rem 0.6rem; border-radius: 6px; max-width: 260px; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem 3rem; font-size: 0.88rem; color: var(--ink2); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AGU Annual Meeting 2026 · Student poster · Data and methods</div>
+    <h1>Cycling Through Singapore's Heat</h1>
+    <p class="sub">A student investigation of Local Climate Zones and urban surface temperatures: 14 stops on one bicycle loop, ridden on six mornings.</p>
+    <div class="byline">Saksham Singh · ACS (International), Singapore</div>
+    <div class="ruler">
+      <p class="ruler-cap">Mean paved surface temperature of each Local Climate Zone class (n = 12 readings each), with mean skin temperature for comparison. Numbers are LCZ codes; A is Dense Tree and S is skin.</p>
+      <div id="ruler"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="s-find">
+    <h2 id="s-find">Key findings</h2>
+    <div class="tiles" id="tiles"></div>
+    <p class="note">95% intervals use Welch's t on the 12 readings per class. Readings come from only 2 stops per class (1 site for Dense Tree), so these intervals are optimistic.</p>
+  </section>
+
+  <section aria-labelledby="s-photos">
+    <h2 id="s-photos">Fieldwork</h2>
+    <p>Photos from the six rides: the bicycle set-up, the infrared thermometer in use, and the sites in each Local Climate Zone.</p>
+    <div class="photos" id="photos"></div>
+  </section>
+
+  <section aria-labelledby="s-method">
+    <h2 id="s-method">Question and method</h2>
+    <p class="lead"><b>Research question:</b> How do paved, wall, soil and skin temperatures differ between Local Climate Zone classes in North-East and East Singapore between 07:50 and 12:20?</p>
+    <div class="two">
+      <div class="card">
+        <h3>Why ride?</h3>
+        <p>Fixed weather stations and interpolated maps describe the air between buildings. They miss what a pedestrian actually stands next to. Gottkehaskamp et al. (2025) used thermal walks on the NUS campus to check high-resolution microclimate maps against street-level measurements, and name shade and solar radiation as the main drivers of local heat. This study adapts the idea to a bicycle: one fixed loop, repeated on six mornings, measuring the surfaces that radiate heat onto a person.</p>
+      </div>
+      <div class="card">
+        <h3>Design</h3>
+        <ul>
+          <li>14 stops at 13 sites on one loop, 07:50–12:20. Coney Island is both the start and the end.</li>
+          <li>Six repeat rides on <span id="dates"></span>, same route and timetable each day.</li>
+          <li>Hand-held infrared thermometer: average paved, wall and soil surface temperature at each stop, plus exposed skin.</li>
+          <li>7 Local Climate Zone classes (Stewart &amp; Oke, 2012), 2 stops per class, giving 12 readings per class and 84 per variable.</li>
+          <li>Descriptive statistics: mean, median, IQR with 1.5 × IQR fences, sample SD (n − 1), CV, correlation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-box">
+    <h2 id="s-box">Surface temperature by site type</h2>
+    <div class="card">
+      <div class="legend"><span><i style="background:var(--c-compact)"></i>Compact</span><span><i style="background:var(--c-open)"></i>Open</span><span><i style="background:var(--c-tree)"></i>Dense tree</span><span>Dots: each reading, 08:00<span class="ramp"></span>12:20</span></div>
+      <div id="box"></div>
+      <p class="cap">Boxes show the median and IQR (IB quartile method). Whiskers reach the furthest reading inside the 1.5 × IQR fences. Hover over a dot for its stop, day and time.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-route">
+    <h2 id="s-route">Along the route</h2>
+    <div class="card">
+      <div id="route"></div>
+      <p class="cap">Paved surface temperature at each stop in visiting order. The line is the mean of six rides and the shaded band is the lowest to highest reading. Stop numbers match the route map on the poster.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-skin">
+    <h2 id="s-skin">Surfaces against skin, and the time-of-day check</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Surfaces vary about 8× more than skin</h3>
+        <div id="cv"></div>
+        <p class="cap" id="cv-cap"></p>
+      </div>
+      <div class="card">
+        <h3>Same site, start against end of the loop</h3>
+        <div id="coney"></div>
+        <p class="cap" id="coney-cap"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-stats">
+    <h2 id="s-stats">Summary statistics</h2>
+    <div class="chips" role="group" aria-label="Variable">
+      <button class="chip" id="v-paved" aria-pressed="true" data-v="Paved">Paved</button>
+      <button class="chip" id="v-wall" aria-pressed="false" data-v="Wall">Wall</button>
+      <button class="chip" id="v-soil" aria-pressed="false" data-v="Soil">Soil</button>
+      <button class="chip" id="v-body" aria-pressed="false" data-v="Body">Skin</button>
+    </div>
+    <div class="tbl"><table id="stats"></table></div>
+    <p class="note">All values in °C except CV. n = 12 per class. SD is the sample standard deviation (n − 1).</p>
+    <h3>Differences from the Dense Tree site</h3>
+    <div class="tbl"><table id="contrasts"></table></div>
+    <h3>Time of day</h3>
+    <div class="tbl"><table id="timetbl"></table></div>
+    <p class="note">Within-class values: each reading minus its class mean, correlated with time of day. Time is tied to the stop within each class, so these slopes mix time and site effects. Coney Island is the only same-site comparison.</p>
+  </section>
+
+  <section aria-labelledby="s-clean">
+    <h2 id="s-clean">Data cleaning log</h2>
+    <div class="tbl"><table>
+      <thead><tr><th class="l">Issue</th><th class="l">Decision</th><th class="l">Reason</th></tr></thead>
+      <tbody>
+        <tr><td class="l">Missing values, duplicate rows, impossible values</td><td class="l">None found; all 84 rows kept</td><td class="l">Checked every sheet</td></tr>
+        <tr><td class="l">SIT Campus and Hougang Bus Depot both labelled “Open Mid #2”</td><td class="l">Both kept as Open Mid stops</td><td class="l">Two genuine sites in the same class</td></tr>
+        <tr><td class="l">Coney Island measured twice (07:50 and 12:20)</td><td class="l">Both kept as the Dense Tree stops</td><td class="l">The loop starts and ends there; doubles as a time-of-day check</td></tr>
+        <tr><td class="l">5 surface readings outside the 1.5 × IQR fences</td><td class="l">All kept</td><td class="l">Each within 0.7 °C of its fence; class IQRs are narrow (down to 0.23 °C)</td></tr>
+        <tr><td class="l">Rows not in time order in the spreadsheet</td><td class="l">Sorted by time</td><td class="l">No values changed</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="s-raw">
+    <h2 id="s-raw">Raw data</h2>
+    <div class="chips" role="group" aria-label="Day filter" id="dayChips"></div>
+    <div class="tbl" style="max-height: 520px; overflow-y: auto;"><table id="raw"></table></div>
+    <p class="note">Values are the averages recorded at each stop, in °C. Stop numbers are the visiting order.</p>
+  </section>
+
+  <section aria-labelledby="s-lim">
+    <h2 id="s-lim">Limitations and next steps</h2>
+    <div class="two">
+      <div class="card"><h3>Limitations</h3><ul>
+        <li>Only two stops per class, and the Dense Tree class is one site visited twice, so differences between sites can look like differences between classes.</li>
+        <li>The fixed timetable links each stop to a time of day. Coney Island warmed about 0.43 °C per hour.</li>
+        <li>Surface temperature only: no air temperature, humidity, wind or radiation. Asphalt, concrete and soil emit heat differently, which affects infrared readings.</li>
+        <li>Mornings only, on six days, without a weather record for each ride.</li>
+      </ul></div>
+      <div class="card"><h3>Next steps</h3><ul>
+        <li>Ride the loop in reverse on alternate days to separate place from time.</li>
+        <li>Add an air-temperature logger and record cloud cover for each ride.</li>
+        <li>Visit more stops per class and test the class differences formally (one-way ANOVA or Kruskal–Wallis).</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s-ref">
+    <h2 id="s-ref">References</h2>
+    <ul class="refs">
+      <li>Gottkehaskamp, B. G., Ignatius, M., Lim, J., Fujiwara, K., Hepf, C., Biljecki, F., &amp; Miller, C. (2025). <i>Walking the heat: why thermal walks matter for high resolution microclimate mapping.</i> Preprint, submitted to CISBAT (Journal of Physics: Conference Series).</li>
+      <li>Stewart, I. D., &amp; Oke, T. R. (2012). Local Climate Zones for urban temperature studies. <i>Bulletin of the American Meteorological Society, 93</i>(12), 1879–1900.</li>
+      <li>Royal Meteorological Society, MetLink. <i>Urban heat island: introduction</i> (fieldwork resource). metlink.org/fieldwork-resource/urban-heat-island-introduction</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">Statistics and figures produced in Python (pandas, SciPy); key values checked by hand and on a TI-84. Drafting and layout assisted by AI (Claude).</div></footer>
+
+<script>
+/* Shared SVG charts for the poster and the data page.
+   Colours come from CSS custom properties so both pages (and both themes) work. */
+(function (global) {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs, parent, text) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) if (attrs[k] !== undefined) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function css(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function hexToRgb(h) {
+    h = h.replace("#", "");
+    if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+    var n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function mix(a, b, t) {
+    var A = hexToRgb(a), B = hexToRgb(b);
+    return "rgb(" + A.map(function (v, i) { return Math.round(v + (B[i] - v) * t); }).join(",") + ")";
+  }
+  function scale(d0, d1, r0, r1) {
+    return function (v) { return r0 + (v - d0) / (d1 - d0) * (r1 - r0); };
+  }
+  function fmtTime(h) {
+    var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+    if (mm === 60) { hh += 1; mm = 0; }
+    return (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+  var GROUP_VAR = { compact: "--c-compact", open: "--c-open", tree: "--c-tree" };
+  var SHORT = { "Compact High": "C-High", "Compact Mid": "C-Mid", "Compact Low": "C-Low",
+                "Open High": "O-High", "Open Mid": "O-Mid", "Open Low": "O-Low", "Dense Tree": "Tree" };
+  function groupOf(lcz) {
+    return lcz.indexOf("Compact") === 0 ? "compact" : lcz.indexOf("Open") === 0 ? "open" : "tree";
+  }
+  function timeColour(hour) {
+    var t = Math.max(0, Math.min(1, (hour - 7.75) / (12.4 - 7.75)));
+    return mix(css("--t-early"), css("--t-late"), t);
+  }
+  function svgRoot(container, w, h, label) {
+    container.innerHTML = "";
+    return el("svg", { viewBox: "0 0 " + w + " " + h, width: "100%", role: "img",
+                        "aria-label": label, preserveAspectRatio: "xMidYMid meet" }, container);
+  }
+  function txt(parent, x, y, s, o) {
+    o = o || {};
+    return el("text", { x: x, y: y, "text-anchor": o.anchor || "start",
+      "font-size": o.size || 13, "font-weight": o.weight || 400,
+      "font-family": o.mono ? "var(--font-mono)" : "var(--font-body)",
+      fill: "var(" + (o.colour || "--ink2") + ")", "dominant-baseline": o.baseline }, parent, s);
+  }
+  function yAxis(g, y, x0, x1, ticks, showLabels) {
+    ticks.forEach(function (t) {
+      el("line", { x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: "var(--grid)", "stroke-width": 1 }, g);
+      if (showLabels) txt(g, x0 - 8, y(t) + 4, String(t), { anchor: "end", size: 12, mono: true, colour: "--muted" });
+    });
+  }
+
+  /* Box plots: one panel per surface, classes along x. */
+  function boxPlots(container, D, opts) {
+    opts = opts || {};
+    var surfaces = opts.surfaces || ["Paved", "Wall", "Soil"];
+    var W = 1200, H = opts.height || 470, top = 34, bottom = 58, left = 46, gap = 26;
+    var pw = (W - left - gap * (surfaces.length - 1)) / surfaces.length;
+    var svg = svgRoot(container, W, H, "Box plots of surface temperature by Local Climate Zone");
+    var y = scale(25.3, 36.2, H - bottom, top);
+    var ticks = [26, 28, 30, 32, 34, 36];
+    surfaces.forEach(function (s, si) {
+      var x0 = left + si * (pw + gap);
+      var g = el("g", {}, svg);
+      yAxis(g, y, x0, x0 + pw, ticks, si === 0);
+      txt(g, x0, 18, s + " surface", { size: 16, weight: 600, colour: "--ink" });
+      var step = pw / D.order.length;
+      D.order.forEach(function (lcz, i) {
+        var c = D.classes[lcz], st = c.box[s], cx = x0 + step * (i + 0.5), bw = step * 0.56;
+        var col = "var(" + GROUP_VAR[groupOf(lcz)] + ")";
+        el("line", { x1: cx, x2: cx, y1: y(st.whi), y2: y(st.q3), stroke: "var(--ink2)", "stroke-width": 1.4 }, g);
+        el("line", { x1: cx, x2: cx, y1: y(st.q1), y2: y(st.wlo), stroke: "var(--ink2)", "stroke-width": 1.4 }, g);
+        [st.whi, st.wlo].forEach(function (v) {
+          el("line", { x1: cx - bw * 0.25, x2: cx + bw * 0.25, y1: y(v), y2: y(v), stroke: "var(--ink2)", "stroke-width": 1.4 }, g);
+        });
+        el("rect", { x: cx - bw / 2, y: y(st.q3), width: bw, height: Math.max(1, y(st.q1) - y(st.q3)), rx: 3,
+                     fill: col, "fill-opacity": 0.22, stroke: col, "stroke-width": 1.6 }, g);
+        el("line", { x1: cx - bw / 2, x2: cx + bw / 2, y1: y(st.median), y2: y(st.median), stroke: "var(--ink)", "stroke-width": 2.6 }, g);
+        c.readings.forEach(function (r, k) {
+          var jit = (((k * 37 + i * 11) % 13) / 12 - 0.5) * bw * 0.62;
+          el("circle", { cx: cx + jit, cy: y(r[s.toLowerCase()]), r: 4.2, fill: timeColour(r.hour),
+                         stroke: "var(--surface)", "stroke-width": 1.2,
+                         "data-tip": lcz + " · " + r.stop + "<br>Day " + r.day + " (" + r.date + "), " + r.time +
+                                     "<br><b>" + r[s.toLowerCase()].toFixed(2) + " °C</b> " + s.toLowerCase() }, g);
+        });
+        var words = lcz.split(" ");
+        txt(g, cx, H - bottom + 20, words[0], { anchor: "middle", size: 11.5, colour: "--ink2" });
+        txt(g, cx, H - bottom + 35, words[1], { anchor: "middle", size: 11.5, colour: "--ink2" });
+      });
+    });
+    txt(svg, 12, top - 12, "°C", { size: 12, mono: true, colour: "--muted" });
+  }
+
+  /* Route profile: one point per stop, in visiting order. */
+  function routeProfile(container, route, opts) {
+    opts = opts || {};
+    var W = 1200, H = opts.height || 380, top = 30, bottom = 86, left = 46, right = 20;
+    var svg = svgRoot(container, W, H, "Paved surface temperature at each stop in visiting order");
+    var n = route.length;
+    var x = scale(0, n - 1, left + 30, W - right - 30);
+    var y = scale(25.3, 36.6, H - bottom, top);
+    var g = el("g", {}, svg);
+    yAxis(g, y, left, W - right, [26, 28, 30, 32, 34, 36], true);
+    var band = route.map(function (r, i) { return x(i) + "," + y(r.paved_max); })
+      .concat(route.slice().reverse().map(function (r, i) { return x(n - 1 - i) + "," + y(r.paved_min); }));
+    el("polygon", { points: band.join(" "), fill: "var(--band)", stroke: "none" }, g);
+    el("polyline", { points: route.map(function (r, i) { return x(i) + "," + y(r.paved); }).join(" "),
+                     fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-linejoin": "round" }, g);
+    route.forEach(function (r, i) {
+      var col = "var(" + GROUP_VAR[groupOf(r.lcz)] + ")";
+      el("circle", { cx: x(i), cy: y(r.paved), r: 8, fill: col, stroke: "var(--surface)", "stroke-width": 2.4,
+                     "data-tip": (i + 1) + ". " + r.stop + " (" + r.lcz + ")<br>" + r.time +
+                                 "<br>mean <b>" + r.paved.toFixed(2) + " °C</b>, range " + r.paved_min.toFixed(2) + "–" + r.paved_max.toFixed(2) }, g);
+      var by = H - bottom + 26;
+      el("circle", { cx: x(i), cy: by, r: 12, fill: col }, g);
+      txt(g, x(i), by + 4.5, String(i + 1), { anchor: "middle", size: 12.5, weight: 700, colour: "--on-accent" });
+      txt(g, x(i), by + 30, r.time, { anchor: "middle", size: 12, mono: true, colour: "--ink2" });
+      txt(g, x(i), by + 46, SHORT[r.lcz], { anchor: "middle", size: 11.5, colour: "--muted" });
+    });
+    var hi = route.reduce(function (a, r, i) { return r.paved > route[a].paved ? i : a; }, 0);
+    txt(g, x(hi) + 14, y(route[hi].paved) - 6, route[hi].paved.toFixed(1) + " °C · " + route[hi].stop,
+        { size: 13, weight: 600, colour: "--ink" });
+    txt(g, x(0) - 4, y(route[0].paved) + 26, route[0].paved.toFixed(1) + " °C", { size: 13, weight: 600, colour: "--ink", anchor: "middle" });
+    txt(g, x(n - 1) + 4, y(route[n - 1].paved) - 16, route[n - 1].paved.toFixed(1) + " °C", { size: 13, weight: 600, colour: "--ink", anchor: "middle" });
+    txt(svg, 12, top + 4, "°C", { size: 12, mono: true, colour: "--muted" });
+  }
+
+  /* Coefficient of variation: surfaces vs skin. */
+  function cvBars(container, cv, opts) {
+    opts = opts || {};
+    var W = 560, H = opts.height || 330, top = 34, bottom = 40, left = 44;
+    var svg = svgRoot(container, W, H, "Coefficient of variation of surface and skin temperature");
+    var keys = [["Paved", "Paved"], ["Wall", "Wall"], ["Soil", "Soil"], ["Body", "Skin"]];
+    var y = scale(0, 11, H - bottom, top);
+    var g = el("g", {}, svg);
+    yAxis(g, y, left, W - 10, [0, 2, 4, 6, 8, 10], true);
+    var step = (W - left - 10) / 4;
+    keys.forEach(function (k, i) {
+      var v = cv[k[0]], cx = left + step * (i + 0.5), bw = step * 0.5;
+      var skin = k[0] === "Body";
+      el("rect", { x: cx - bw / 2, y: y(v), width: bw, height: y(0) - y(v), rx: 4,
+                   fill: skin ? "var(--skin)" : "var(--ink)",
+                   "data-tip": k[1] + ": CV = " + v.toFixed(2) + " %" }, g);
+      txt(g, cx, y(v) - 8, v.toFixed(1) + " %", { anchor: "middle", size: 15, weight: 600, colour: "--ink" });
+      txt(g, cx, H - bottom + 22, k[1], { anchor: "middle", size: 14, colour: "--ink2" });
+    });
+    txt(svg, 8, top - 12, "CV (%)", { size: 12, mono: true, colour: "--muted" });
+  }
+
+  /* Coney Island: same site at the start and end of the loop. */
+  function coneySlope(container, rows, stats, opts) {
+    opts = opts || {};
+    var W = 560, H = opts.height || 330, top = 24, bottom = 44, left = 48;
+    var svg = svgRoot(container, W, H, "Paved temperature at Coney Island at 07:50 and 12:20 on six days");
+    var x0 = left + 50, x1 = W - 200;
+    var y = scale(25.7, 30.1, H - bottom, top);
+    var g = el("g", {}, svg);
+    yAxis(g, y, left, W - 10, [26, 27, 28, 29, 30], true);
+    rows.forEach(function (r) {
+      el("line", { x1: x0, x2: x1, y1: y(r.start), y2: y(r.end), stroke: "var(--t-early)", "stroke-width": 2 }, g);
+      [[x0, r.start, "07:50"], [x1, r.end, "12:20"]].forEach(function (p) {
+        el("circle", { cx: p[0], cy: y(p[1]), r: 4.5, fill: "var(--t-early)", stroke: "var(--surface)", "stroke-width": 1.2,
+                       "data-tip": "Day " + r.day + " (" + r.date + "), " + p[2] + ": <b>" + p[1].toFixed(2) + " °C</b>" }, g);
+      });
+    });
+    el("line", { x1: x0, x2: x1, y1: y(stats.start), y2: y(stats.end), stroke: "var(--c-tree)", "stroke-width": 4.5, "stroke-linecap": "round" }, g);
+    [[x0, stats.start], [x1, stats.end]].forEach(function (p) {
+      el("circle", { cx: p[0], cy: y(p[1]), r: 7, fill: "var(--c-tree)", stroke: "var(--surface)", "stroke-width": 2 }, g);
+    });
+    txt(g, x1 + 16, y(stats.end) - 8, "mean +" + stats.rise.toFixed(2) + " °C", { size: 15, weight: 600, colour: "--ink" });
+    txt(g, x1 + 16, y(stats.end) + 12, "≈ " + stats.slope.toFixed(2) + " °C per hour", { size: 13, colour: "--ink2" });
+    txt(g, x1 + 16, y(stats.end) + 30, "r = " + stats.r.toFixed(2) + ", n = 12", { size: 13, mono: true, colour: "--ink2" });
+    txt(g, x0, H - bottom + 24, "07:50 start", { anchor: "middle", size: 14, colour: "--ink2" });
+    txt(g, x1, H - bottom + 24, "12:20 end", { anchor: "middle", size: 14, colour: "--ink2" });
+    txt(svg, 8, top - 8, "°C", { size: 12, mono: true, colour: "--muted" });
+  }
+
+  /* Thermal ruler: class means placed on an infrared-style temperature scale. */
+  function thermalRuler(container, items, opts) {
+    opts = opts || {};
+    var W = opts.width || 1400, H = opts.height || 150, left = 30, right = 30, barY = opts.barY || 92, barH = 20;
+    var svg = svgRoot(container, W, H, "Mean paved temperature of each Local Climate Zone on a temperature scale");
+    var d0 = 25.5, d1 = 37, x = scale(d0, d1, left, W - right);
+    var defs = el("defs", {}, svg);
+    var lg = el("linearGradient", { id: "ironbow" + (opts.id || ""), x1: "0", x2: "1", y1: "0", y2: "0" }, defs);
+    ["#1b1035", "#4b1d79", "#9a1f73", "#d9374b", "#f2742c", "#fbb43a", "#fde68a"].forEach(function (c, i, a) {
+      el("stop", { offset: (i / (a.length - 1) * 100) + "%", "stop-color": c }, lg);
+    });
+    el("rect", { x: left, y: barY, width: W - left - right, height: barH, rx: 10, fill: "url(#ironbow" + (opts.id || "") + ")" }, svg);
+    for (var t = 26; t <= 37; t++) {
+      el("line", { x1: x(t), x2: x(t), y1: barY + barH, y2: barY + barH + 7, stroke: "var(--muted)", "stroke-width": 1.2 }, svg);
+      txt(svg, x(t), barY + barH + 24, t + "°", { anchor: "middle", size: 14, mono: true, colour: "--muted" });
+    }
+    var rows = [];
+    items.slice().sort(function (a, b) { return a.value - b.value; }).forEach(function (it) {
+      var cx = x(it.value), row = 0;
+      while (rows[row] !== undefined && cx - rows[row] < 64) row++;
+      rows[row] = cx;
+      var ly = barY - 14 - row * 34;
+      el("line", { x1: cx, x2: cx, y1: ly + 4, y2: barY + barH, stroke: "var(--ink)", "stroke-width": 1.5 }, svg);
+      var col = it.group ? "var(" + GROUP_VAR[it.group] + ")" : "var(--skin)";
+      el("circle", { cx: cx, cy: ly - 6, r: 14, fill: col, stroke: "var(--surface)", "stroke-width": 2,
+                     "data-tip": it.name + ": <b>" + it.value.toFixed(2) + " °C</b>" }, svg);
+      txt(svg, cx, ly - 1.5, it.code, { anchor: "middle", size: 13, weight: 700, colour: "--on-accent" });
+      txt(svg, cx + 19, ly - 1.5, it.value.toFixed(1), { size: 13, mono: true, colour: "--ink2" });
+    });
+  }
+
+  /* Hover tooltips for any element with data-tip (data page only). */
+  function tooltips(root) {
+    var tip = document.createElement("div");
+    tip.className = "chart-tip";
+    tip.hidden = true;
+    document.body.appendChild(tip);
+    root.addEventListener("mouseover", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-tip]") : null;
+      if (!t) return;
+      tip.innerHTML = t.getAttribute("data-tip");
+      tip.hidden = false;
+    });
+    root.addEventListener("mousemove", function (e) {
+      if (tip.hidden) return;
+      var x = e.clientX + 14, y = e.clientY + 14;
+      if (x + tip.offsetWidth > window.innerWidth - 8) x = e.clientX - tip.offsetWidth - 14;
+      if (y + tip.offsetHeight > window.innerHeight - 8) y = e.clientY - tip.offsetHeight - 14;
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    });
+    root.addEventListener("mouseout", function (e) {
+      if (e.target.closest && e.target.closest("[data-tip]")) tip.hidden = true;
+    });
+  }
+
+  global.HeatCharts = { boxPlots: boxPlots, routeProfile: routeProfile, cvBars: cvBars,
+                        coneySlope: coneySlope, thermalRuler: thermalRuler, tooltips: tooltips,
+                        groupOf: groupOf, fmtTime: fmtTime };
+})(window);
+
+</script>
+<script>
+var DATA = {"n": 84, "classes": {"Compact High": {"code": "1", "stops": ["IKEA", "Regentville"], "times": ["09:10", "10:50"], "mean_hour": 10.0, "stats": {"Paved": {"mean": 34.458, "sd": 1.13, "median": 34.365, "q1": 33.465, "q3": 35.53, "min": 33.07, "max": 35.9, "cv": 3.278}, "Wall": {"mean": 33.868, "sd": 1.102, "median": 33.95, "q1": 32.85, "q3": 34.91, "min": 32.37, "max": 35.12, "cv": 3.252}, "Soil": {"mean": 34.309, "sd": 0.685, "median": 34.385, "q1": 33.695, "q3": 34.76, "min": 33.29, "max": 35.37, "cv": 1.997}, "Body": {"mean": 36.532, "sd": 0.269, "median": 36.505, "q1": 36.33, "q3": 36.68, "min": 36.2, "max": 37.12, "cv": 0.737}}, "group": "compact", "box": {"Paved": {"q1": 33.465, "median": 34.365, "q3": 35.53, "wlo": 33.07, "whi": 35.9}, "Wall": {"q1": 32.85, "median": 33.95, "q3": 34.91, "wlo": 32.37, "whi": 35.12}, "Soil": {"q1": 33.695, "median": 34.385, "q3": 34.76, "wlo": 33.29, "whi": 35.37}, "Body": {"q1": 36.33, "median": 36.505, "q3": 36.68, "wlo": 36.2, "whi": 37.12}}, "readings": [{"day": 1, "date": "15", "time": "09:10", "hour": 9.167, "stop": "Regentville", "paved": 35.35, "wall": 34.7, "soil": 34.4, "body": 36.3}, {"day": 1, "date": "15", "time": "10:50", "hour": 10.833, "stop": "IKEA", "paved": 33.65, "wall": 32.75, "soil": 33.62, "body": 36.55}, {"day": 2, "date": "16", "time": "09:10", "hour": 9.167, "stop": "Regentville", "paved": 35.9, "wall": 34.95, "soil": 34.42, "body": 36.51}, {"day": 2, "date": "16", "time": "10:50", "hour": 10.833, "stop": "IKEA", "paved": 33.5, "wall": 32.95, "soil": 33.52, "body": 36.46}, {"day": 3, "date": "17", "time": "09:10", "hour": 9.167, "stop": "Regentville", "paved": 35.56, "wall": 34.8, "soil": 35.34, "body": 36.36}, {"day": 3, "date": "17", "time": "10:50", "hour": 10.833, "stop": "IKEA", "paved": 33.43, "wall": 33.12, "soil": 34.37, "body": 36.81}, {"day": 4, "date": "18", "time": "09:10", "hour": 9.167, "stop": "Regentville", "paved": 35.7, "wall": 35.12, "soil": 34.95, "body": 36.52}, {"day": 4, "date": "18", "time": "10:50", "hour": 10.833, "stop": "IKEA", "paved": 33.25, "wall": 33.2, "soil": 34.09, "body": 36.82}, {"day": 5, "date": "19", "time": "09:10", "hour": 9.167, "stop": "Regentville", "paved": 35.08, "wall": 34.89, "soil": 35.37, "body": 36.2}, {"day": 5, "date": "19", "time": "10:50", "hour": 10.833, "stop": "IKEA", "paved": 33.07, "wall": 32.37, "soil": 33.29, "body": 37.12}, {"day": 6, "date": "20", "time": "09:10", "hour": 9.167, "stop": "Regentville", "paved": 35.5, "wall": 34.93, "soil": 34.57, "body": 36.23}, {"day": 6, "date": "20", "time": "10:50", "hour": 10.833, "stop": "IKEA", "paved": 33.5, "wall": 32.63, "soil": 33.77, "body": 36.5}]}, "Compact Low": {"code": "3", "stops": ["Tampines Drive", "Union House"], "times": ["09:40", "11:50"], "mean_hour": 10.75, "stats": {"Paved": {"mean": 30.678, "sd": 0.774, "median": 31.095, "q1": 29.995, "q3": 31.26, "min": 29.45, "max": 31.63, "cv": 2.523}, "Wall": {"mean": 30.385, "sd": 1.173, "median": 30.45, "q1": 29.34, "q3": 31.455, "min": 28.77, "max": 31.76, "cv": 3.86}, "Soil": {"mean": 30.233, "sd": 1.224, "median": 30.21, "q1": 29.1, "q3": 31.395, "min": 28.73, "max": 31.75, "cv": 4.048}, "Body": {"mean": 36.609, "sd": 0.405, "median": 36.63, "q1": 36.155, "q3": 36.895, "min": 36.08, "max": 37.22, "cv": 1.107}}, "group": "compact", "box": {"Paved": {"q1": 29.995, "median": 31.095, "q3": 31.26, "wlo": 29.45, "whi": 31.63}, "Wall": {"q1": 29.34, "median": 30.45, "q3": 31.455, "wlo": 28.77, "whi": 31.76}, "Soil": {"q1": 29.1, "median": 30.21, "q3": 31.395, "wlo": 28.73, "whi": 31.75}, "Body": {"q1": 36.155, "median": 36.63, "q3": 36.895, "wlo": 36.08, "whi": 37.22}}, "readings": [{"day": 1, "date": "15", "time": "09:40", "hour": 9.667, "stop": "Union House", "paved": 29.45, "wall": 29.15, "soil": 28.88, "body": 36.1}, {"day": 1, "date": "15", "time": "11:50", "hour": 11.833, "stop": "Tampines Drive", "paved": 31.1, "wall": 31.3, "soil": 31.0, "body": 36.65}, {"day": 2, "date": "16", "time": "09:40", "hour": 9.667, "stop": "Union House", "paved": 30.06, "wall": 28.77, "soil": 29.23, "body": 36.91}, {"day": 2, "date": "16", "time": "11:50", "hour": 11.833, "stop": "Tampines Drive", "paved": 31.41, "wall": 31.44, "soil": 31.75, "body": 37.13}, {"day": 3, "date": "17", "time": "09:40", "hour": 9.667, "stop": "Union House", "paved": 31.09, "wall": 29.43, "soil": 29.3, "body": 36.61}, {"day": 3, "date": "17", "time": "11:50", "hour": 11.833, "stop": "Tampines Drive", "paved": 31.19, "wall": 31.19, "soil": 31.3, "body": 37.22}, {"day": 4, "date": "18", "time": "09:40", "hour": 9.667, "stop": "Union House", "paved": 30.17, "wall": 29.71, "soil": 29.42, "body": 36.14}, {"day": 4, "date": "18", "time": "11:50", "hour": 11.833, "stop": "Tampines Drive", "paved": 31.63, "wall": 31.72, "soil": 31.59, "body": 36.88}, {"day": 5, "date": "19", "time": "09:40", "hour": 9.667, "stop": "Union House", "paved": 29.93, "wall": 29.31, "soil": 28.73, "body": 36.08}, {"day": 5, "date": "19", "time": "11:50", "hour": 11.833, "stop": "Tampines Drive", "paved": 31.17, "wall": 31.76, "soil": 31.49, "body": 36.82}, {"day": 6, "date": "20", "time": "09:40", "hour": 9.667, "stop": "Union House", "paved": 29.6, "wall": 29.37, "soil": 28.97, "body": 36.17}, {"day": 6, "date": "20", "time": "11:50", "hour": 11.833, "stop": "Tampines Drive", "paved": 31.33, "wall": 31.47, "soil": 31.13, "body": 36.6}]}, "Compact Mid": {"code": "2", "stops": ["Twin Waterfalls", "UWC"], "times": ["08:35", "10:30"], "mean_hour": 9.542, "stats": {"Paved": {"mean": 27.946, "sd": 0.893, "median": 28.235, "q1": 27.01, "q3": 28.77, "min": 26.71, "max": 29.02, "cv": 3.194}, "Wall": {"mean": 27.612, "sd": 0.432, "median": 27.615, "q1": 27.29, "q3": 27.96, "min": 26.92, "max": 28.27, "cv": 1.566}, "Soil": {"mean": 28.502, "sd": 1.183, "median": 28.3, "q1": 27.385, "q3": 29.72, "min": 27.2, "max": 29.89, "cv": 4.152}, "Body": {"mean": 36.565, "sd": 0.178, "median": 36.53, "q1": 36.49, "q3": 36.675, "min": 36.19, "max": 36.89, "cv": 0.487}}, "group": "compact", "box": {"Paved": {"q1": 27.01, "median": 28.235, "q3": 28.77, "wlo": 26.71, "whi": 29.02}, "Wall": {"q1": 27.29, "median": 27.615, "q3": 27.96, "wlo": 26.92, "whi": 28.27}, "Soil": {"q1": 27.385, "median": 28.3, "q3": 29.72, "wlo": 27.2, "whi": 29.89}, "Body": {"q1": 36.49, "median": 36.53, "q3": 36.675, "wlo": 36.48, "whi": 36.89}}, "readings": [{"day": 1, "date": "15", "time": "08:35", "hour": 8.583, "stop": "Twin Waterfalls", "paved": 27.25, "wall": 27.4, "soil": 27.45, "body": 36.48}, {"day": 1, "date": "15", "time": "10:30", "hour": 10.5, "stop": "UWC", "paved": 28.9, "wall": 27.99, "soil": 29.55, "body": 36.5}, {"day": 2, "date": "16", "time": "08:35", "hour": 8.583, "stop": "Twin Waterfalls", "paved": 26.71, "wall": 26.92, "soil": 27.2, "body": 36.19}, {"day": 2, "date": "16", "time": "10:30", "hour": 10.5, "stop": "UWC", "paved": 28.77, "wall": 27.91, "soil": 29.77, "body": 36.49}, {"day": 3, "date": "17", "time": "08:35", "hour": 8.583, "stop": "Twin Waterfalls", "paved": 26.92, "wall": 27.08, "soil": 27.3, "body": 36.6}, {"day": 3, "date": "17", "time": "10:30", "hour": 10.5, "stop": "UWC", "paved": 28.15, "wall": 28.27, "soil": 29.83, "body": 36.75}, {"day": 4, "date": "18", "time": "08:35", "hour": 8.583, "stop": "Twin Waterfalls", "paved": 26.92, "wall": 27.4, "soil": 27.66, "body": 36.89}, {"day": 4, "date": "18", "time": "10:30", "hour": 10.5, "stop": "UWC", "paved": 28.52, "wall": 27.83, "soil": 28.94, "body": 36.77}, {"day": 5, "date": "19", "time": "08:35", "hour": 8.583, "stop": "Twin Waterfalls", "paved": 28.32, "wall": 27.31, "soil": 27.4, "body": 36.49}, {"day": 5, "date": "19", "time": "10:30", "hour": 10.5, "stop": "UWC", "paved": 29.02, "wall": 28.04, "soil": 29.89, "body": 36.56}, {"day": 6, "date": "20", "time": "08:35", "hour": 8.583, "stop": "Twin Waterfalls", "paved": 27.1, "wall": 27.27, "soil": 27.37, "body": 36.53}, {"day": 6, "date": "20", "time": "10:30", "hour": 10.5, "stop": "UWC", "paved": 28.77, "wall": 27.93, "soil": 29.67, "body": 36.53}]}, "Open High": {"code": "4", "stops": ["178C", "656A"], "times": ["09:50", "12:00"], "mean_hour": 10.917, "stats": {"Paved": {"mean": 28.336, "sd": 0.537, "median": 28.185, "q1": 27.895, "q3": 28.81, "min": 27.55, "max": 29.16, "cv": 1.896}, "Wall": {"mean": 27.524, "sd": 0.356, "median": 27.605, "q1": 27.3, "q3": 27.73, "min": 26.93, "max": 28.01, "cv": 1.292}, "Soil": {"mean": 27.138, "sd": 0.553, "median": 27.095, "q1": 26.87, "q3": 27.465, "min": 26.25, "max": 28.15, "cv": 2.037}, "Body": {"mean": 36.448, "sd": 0.222, "median": 36.47, "q1": 36.29, "q3": 36.625, "min": 36.11, "max": 36.81, "cv": 0.61}}, "group": "open", "box": {"Paved": {"q1": 27.895, "median": 28.185, "q3": 28.81, "wlo": 27.55, "whi": 29.16}, "Wall": {"q1": 27.3, "median": 27.605, "q3": 27.73, "wlo": 26.93, "whi": 28.01}, "Soil": {"q1": 26.87, "median": 27.095, "q3": 27.465, "wlo": 26.25, "whi": 28.15}, "Body": {"q1": 36.29, "median": 36.47, "q3": 36.625, "wlo": 36.11, "whi": 36.81}}, "readings": [{"day": 1, "date": "15", "time": "09:50", "hour": 9.833, "stop": "178C", "paved": 28.75, "wall": 27.78, "soil": 27.5, "body": 36.52}, {"day": 1, "date": "15", "time": "12:00", "hour": 12.0, "stop": "656A", "paved": 28.1, "wall": 27.68, "soil": 27.0, "body": 36.28}, {"day": 2, "date": "16", "time": "09:50", "hour": 9.833, "stop": "178C", "paved": 28.71, "wall": 26.93, "soil": 27.15, "body": 36.71}, {"day": 2, "date": "16", "time": "12:00", "hour": 12.0, "stop": "656A", "paved": 27.88, "wall": 27.61, "soil": 27.07, "body": 36.11}, {"day": 3, "date": "17", "time": "09:50", "hour": 9.833, "stop": "178C", "paved": 29.16, "wall": 27.15, "soil": 28.15, "body": 36.32}, {"day": 3, "date": "17", "time": "12:00", "hour": 12.0, "stop": "656A", "paved": 27.91, "wall": 27.96, "soil": 26.25, "body": 36.63}, {"day": 4, "date": "18", "time": "09:50", "hour": 9.833, "stop": "178C", "paved": 29.01, "wall": 27.45, "soil": 27.88, "body": 36.62}, {"day": 4, "date": "18", "time": "12:00", "hour": 12.0, "stop": "656A", "paved": 27.55, "wall": 28.01, "soil": 27.12, "body": 36.47}, {"day": 5, "date": "19", "time": "09:50", "hour": 9.833, "stop": "178C", "paved": 28.27, "wall": 27.62, "soil": 26.81, "body": 36.81}, {"day": 5, "date": "19", "time": "12:00", "hour": 12.0, "stop": "656A", "paved": 27.82, "wall": 26.93, "soil": 26.36, "body": 36.14}, {"day": 6, "date": "20", "time": "09:50", "hour": 9.833, "stop": "178C", "paved": 28.87, "wall": 27.6, "soil": 27.43, "body": 36.47}, {"day": 6, "date": "20", "time": "12:00", "hour": 12.0, "stop": "656A", "paved": 28.0, "wall": 27.57, "soil": 26.93, "body": 36.3}]}, "Open Mid": {"code": "5", "stops": ["Hougang Bus Depot", "SIT Campus"], "times": ["08:00", "11:30"], "mean_hour": 9.75, "stats": {"Paved": {"mean": 26.532, "sd": 0.475, "median": 26.55, "q1": 26.41, "q3": 26.635, "min": 25.72, "max": 27.63, "cv": 1.79}, "Wall": {"mean": 27.284, "sd": 0.428, "median": 27.42, "q1": 27.135, "q3": 27.52, "min": 26.17, "max": 27.89, "cv": 1.57}, "Soil": {"mean": 26.865, "sd": 0.194, "median": 26.85, "q1": 26.73, "q3": 26.995, "min": 26.59, "max": 27.23, "cv": 0.724}, "Body": {"mean": 36.362, "sd": 0.278, "median": 36.365, "q1": 36.24, "q3": 36.435, "min": 35.8, "max": 36.92, "cv": 0.766}}, "group": "open", "box": {"Paved": {"q1": 26.41, "median": 26.55, "q3": 26.635, "wlo": 26.35, "whi": 26.9}, "Wall": {"q1": 27.135, "median": 27.42, "q3": 27.52, "wlo": 26.95, "whi": 27.89}, "Soil": {"q1": 26.73, "median": 26.85, "q3": 26.995, "wlo": 26.59, "whi": 27.23}, "Body": {"q1": 36.24, "median": 36.365, "q3": 36.435, "wlo": 36.13, "whi": 36.71}}, "readings": [{"day": 1, "date": "15", "time": "08:00", "hour": 8.0, "stop": "SIT Campus", "paved": 26.55, "wall": 27.55, "soil": 26.85, "body": 36.35}, {"day": 1, "date": "15", "time": "11:30", "hour": 11.5, "stop": "Hougang Bus Depot", "paved": 26.6, "wall": 27.55, "soil": 26.85, "body": 36.38}, {"day": 2, "date": "16", "time": "08:00", "hour": 8.0, "stop": "SIT Campus", "paved": 26.55, "wall": 26.95, "soil": 26.65, "body": 36.27}, {"day": 2, "date": "16", "time": "11:30", "hour": 11.5, "stop": "Hougang Bus Depot", "paved": 26.58, "wall": 27.89, "soil": 26.93, "body": 36.92}, {"day": 3, "date": "17", "time": "08:00", "hour": 8.0, "stop": "SIT Campus", "paved": 25.89, "wall": 27.49, "soil": 27.12, "body": 35.8}, {"day": 3, "date": "17", "time": "11:30", "hour": 11.5, "stop": "Hougang Bus Depot", "paved": 25.72, "wall": 27.27, "soil": 26.9, "body": 36.3}, {"day": 4, "date": "18", "time": "08:00", "hour": 8.0, "stop": "SIT Campus", "paved": 26.35, "wall": 27.06, "soil": 27.23, "body": 36.13}, {"day": 4, "date": "18", "time": "11:30", "hour": 11.5, "stop": "Hougang Bus Depot", "paved": 26.9, "wall": 27.41, "soil": 27.06, "body": 36.71}, {"day": 5, "date": "19", "time": "08:00", "hour": 8.0, "stop": "SIT Campus", "paved": 27.63, "wall": 26.17, "soil": 26.74, "body": 36.21}, {"day": 5, "date": "19", "time": "11:30", "hour": 11.5, "stop": "Hougang Bus Depot", "paved": 26.67, "wall": 27.21, "soil": 26.59, "body": 36.47}, {"day": 6, "date": "20", "time": "08:00", "hour": 8.0, "stop": "SIT Campus", "paved": 26.47, "wall": 27.43, "soil": 26.73, "body": 36.4}, {"day": 6, "date": "20", "time": "11:30", "hour": 11.5, "stop": "Hougang Bus Depot", "paved": 26.47, "wall": 27.43, "soil": 26.73, "body": 36.4}]}, "Open Low": {"code": "6", "stops": ["JTC industrial City", "PUB Site"], "times": ["08:10", "10:00"], "mean_hour": 9.083, "stats": {"Paved": {"mean": 26.987, "sd": 0.333, "median": 26.95, "q1": 26.785, "q3": 27.125, "min": 26.46, "max": 27.74, "cv": 1.232}, "Wall": {"mean": 27.638, "sd": 0.277, "median": 27.67, "q1": 27.52, "q3": 27.84, "min": 27.14, "max": 28.07, "cv": 1.003}, "Soil": {"mean": 27.42, "sd": 0.566, "median": 27.565, "q1": 26.825, "q3": 27.925, "min": 26.59, "max": 28.01, "cv": 2.064}, "Body": {"mean": 36.345, "sd": 0.393, "median": 36.27, "q1": 36.155, "q3": 36.535, "min": 35.67, "max": 37.13, "cv": 1.081}}, "group": "open", "box": {"Paved": {"q1": 26.785, "median": 26.95, "q3": 27.125, "wlo": 26.46, "whi": 27.32}, "Wall": {"q1": 27.52, "median": 27.67, "q3": 27.84, "wlo": 27.14, "whi": 28.07}, "Soil": {"q1": 26.825, "median": 27.565, "q3": 27.925, "wlo": 26.59, "whi": 28.01}, "Body": {"q1": 36.155, "median": 36.27, "q3": 36.535, "wlo": 35.67, "whi": 36.87}}, "readings": [{"day": 1, "date": "15", "time": "08:10", "hour": 8.167, "stop": "PUB Site", "paved": 26.95, "wall": 27.8, "soil": 26.75, "body": 36.25}, {"day": 1, "date": "15", "time": "10:00", "hour": 10.0, "stop": "JTC industrial City", "paved": 26.95, "wall": 27.7, "soil": 27.95, "body": 36.15}, {"day": 2, "date": "16", "time": "08:10", "hour": 8.167, "stop": "PUB Site", "paved": 27.14, "wall": 27.54, "soil": 26.59, "body": 37.13}, {"day": 2, "date": "16", "time": "10:00", "hour": 10.0, "stop": "JTC industrial City", "paved": 26.67, "wall": 28.07, "soil": 27.99, "body": 36.16}, {"day": 3, "date": "17", "time": "08:10", "hour": 8.167, "stop": "PUB Site", "paved": 27.74, "wall": 27.55, "soil": 27.31, "body": 36.29}, {"day": 3, "date": "17", "time": "10:00", "hour": 10.0, "stop": "JTC industrial City", "paved": 27.11, "wall": 27.14, "soil": 27.88, "body": 35.67}, {"day": 4, "date": "18", "time": "08:10", "hour": 8.167, "stop": "PUB Site", "paved": 27.32, "wall": 27.64, "soil": 27.42, "body": 36.74}, {"day": 4, "date": "18", "time": "10:00", "hour": 10.0, "stop": "JTC industrial City", "paved": 27.1, "wall": 27.88, "soil": 27.71, "body": 36.33}, {"day": 5, "date": "19", "time": "08:10", "hour": 8.167, "stop": "PUB Site", "paved": 26.46, "wall": 27.18, "soil": 26.9, "body": 36.05}, {"day": 5, "date": "19", "time": "10:00", "hour": 10.0, "stop": "JTC industrial City", "paved": 26.77, "wall": 27.88, "soil": 28.01, "body": 36.87}, {"day": 6, "date": "20", "time": "08:10", "hour": 8.167, "stop": "PUB Site", "paved": 26.83, "wall": 27.77, "soil": 26.63, "body": 36.3}, {"day": 6, "date": "20", "time": "10:00", "hour": 10.0, "stop": "JTC industrial City", "paved": 26.8, "wall": 27.5, "soil": 27.9, "body": 36.2}]}, "Dense Tree": {"code": "A", "stops": ["Coney Island"], "times": ["07:50", "12:20"], "mean_hour": 10.083, "stats": {"Paved": {"mean": 27.65, "sd": 1.167, "median": 27.76, "q1": 26.65, "q3": 28.41, "min": 26.0, "max": 29.82, "cv": 4.22}, "Wall": {"mean": 27.68, "sd": 1.118, "median": 28.055, "q1": 26.46, "q3": 28.59, "min": 26.2, "max": 29.28, "cv": 4.04}, "Soil": {"mean": 27.203, "sd": 1.275, "median": 27.215, "q1": 26.16, "q3": 28.295, "min": 25.63, "max": 28.91, "cv": 4.685}, "Body": {"mean": 35.931, "sd": 0.542, "median": 35.8, "q1": 35.49, "q3": 36.42, "min": 35.27, "max": 36.9, "cv": 1.508}}, "group": "tree", "box": {"Paved": {"q1": 26.65, "median": 27.76, "q3": 28.41, "wlo": 26.0, "whi": 29.82}, "Wall": {"q1": 26.46, "median": 28.055, "q3": 28.59, "wlo": 26.2, "whi": 29.28}, "Soil": {"q1": 26.16, "median": 27.215, "q3": 28.295, "wlo": 25.63, "whi": 28.91}, "Body": {"q1": 35.49, "median": 35.8, "q3": 36.42, "wlo": 35.27, "whi": 36.9}}, "readings": [{"day": 1, "date": "15", "time": "07:50", "hour": 7.833, "stop": "Coney Island", "paved": 26.2, "wall": 26.4, "soil": 26.3, "body": 35.3}, {"day": 1, "date": "15", "time": "12:20", "hour": 12.333, "stop": "Coney Island", "paved": 28.75, "wall": 28.63, "soil": 28.22, "body": 36.45}, {"day": 2, "date": "16", "time": "07:50", "hour": 7.833, "stop": "Coney Island", "paved": 27.18, "wall": 27.77, "soil": 26.2, "body": 35.44}, {"day": 2, "date": "16", "time": "12:20", "hour": 12.333, "stop": "Coney Island", "paved": 28.08, "wall": 28.34, "soil": 28.59, "body": 36.22}, {"day": 3, "date": "17", "time": "07:50", "hour": 7.833, "stop": "Coney Island", "paved": 26.3, "wall": 26.52, "soil": 25.64, "body": 35.56}, {"day": 3, "date": "17", "time": "12:20", "hour": 12.333, "stop": "Coney Island", "paved": 29.82, "wall": 28.61, "soil": 28.37, "body": 35.83}, {"day": 4, "date": "18", "time": "07:50", "hour": 7.833, "stop": "Coney Island", "paved": 27.44, "wall": 27.14, "soil": 26.12, "body": 35.77}, {"day": 4, "date": "18", "time": "12:20", "hour": 12.333, "stop": "Coney Island", "paved": 28.22, "wall": 28.47, "soil": 28.13, "body": 36.9}, {"day": 5, "date": "19", "time": "07:50", "hour": 7.833, "stop": "Coney Island", "paved": 27.0, "wall": 26.23, "soil": 25.63, "body": 35.54}, {"day": 5, "date": "19", "time": "12:20", "hour": 12.333, "stop": "Coney Island", "paved": 28.21, "wall": 29.28, "soil": 28.91, "body": 36.39}, {"day": 6, "date": "20", "time": "07:50", "hour": 7.833, "stop": "Coney Island", "paved": 26.0, "wall": 26.2, "soil": 26.2, "body": 35.27}, {"day": 6, "date": "20", "time": "12:20", "hour": 12.333, "stop": "Coney Island", "paved": 28.6, "wall": 28.57, "soil": 28.13, "body": 36.5}]}}, "contrasts": {"Compact High vs Dense Tree|Paved": {"diff": 6.808, "lo": 5.835, "hi": 7.78, "d": 5.928, "p": 9.60223014045952e-13}, "Compact High vs Dense Tree|Wall": {"diff": 6.188, "lo": 5.248, "hi": 7.127, "d": 5.575, "p": 3.211329196676825e-12}, "Compact High vs Dense Tree|Soil": {"diff": 7.106, "lo": 6.224, "hi": 7.988, "d": 6.944, "p": 4.725050003884269e-12}, "Compact High vs Dense Tree|Body": {"diff": 0.601, "lo": 0.231, "hi": 0.971, "d": 1.404, "p": 0.0033328015438384207}, "Compact Low vs Dense Tree|Paved": {"diff": 3.027, "lo": 2.182, "hi": 3.873, "d": 3.058, "p": 4.243719007077109e-07}, "Compact Low vs Dense Tree|Wall": {"diff": 2.705, "lo": 1.735, "hi": 3.675, "d": 2.36, "p": 8.19485710806816e-06}, "Compact Low vs Dense Tree|Soil": {"diff": 3.029, "lo": 1.971, "hi": 4.087, "d": 2.424, "p": 5.664781351984626e-06}, "Compact Low vs Dense Tree|Body": {"diff": 0.678, "lo": 0.271, "hi": 1.085, "d": 1.418, "p": 0.002350984317307088}}, "route": [{"stop_type": "Dense Tree #1", "stop": "Coney Island", "lcz": "Dense Tree", "time": "07:50", "hour": 7.833, "paved": 26.687, "wall": 26.71, "soil": 26.015, "body": 35.48, "paved_min": 26.0, "paved_max": 27.44}, {"stop_type": "Open Mid #2", "stop": "SIT Campus", "lcz": "Open Mid", "time": "08:00", "hour": 8.0, "paved": 26.573, "wall": 27.108, "soil": 26.887, "body": 36.193, "paved_min": 25.89, "paved_max": 27.63}, {"stop_type": "Open Low #3", "stop": "PUB Site", "lcz": "Open Low", "time": "08:10", "hour": 8.167, "paved": 27.073, "wall": 27.58, "soil": 26.933, "body": 36.46, "paved_min": 26.46, "paved_max": 27.74}, {"stop_type": "Compact Mid #4", "stop": "Twin Waterfalls", "lcz": "Compact Mid", "time": "08:35", "hour": 8.583, "paved": 27.203, "wall": 27.23, "soil": 27.397, "body": 36.53, "paved_min": 26.71, "paved_max": 28.32}, {"stop_type": "Compact High #5", "stop": "Regentville", "lcz": "Compact High", "time": "09:10", "hour": 9.167, "paved": 35.515, "wall": 34.898, "soil": 34.842, "body": 36.353, "paved_min": 35.08, "paved_max": 35.9}, {"stop_type": "Compact Low #6", "stop": "Union House", "lcz": "Compact Low", "time": "09:40", "hour": 9.667, "paved": 30.05, "wall": 29.29, "soil": 29.088, "body": 36.335, "paved_min": 29.45, "paved_max": 31.09}, {"stop_type": "Open High #7", "stop": "178C", "lcz": "Open High", "time": "09:50", "hour": 9.833, "paved": 28.795, "wall": 27.422, "soil": 27.487, "body": 36.575, "paved_min": 28.27, "paved_max": 29.16}, {"stop_type": "Open Low #8", "stop": "JTC industrial City", "lcz": "Open Low", "time": "10:00", "hour": 10.0, "paved": 26.9, "wall": 27.695, "soil": 27.907, "body": 36.23, "paved_min": 26.67, "paved_max": 27.11}, {"stop_type": "Compact Mid #9", "stop": "UWC", "lcz": "Compact Mid", "time": "10:30", "hour": 10.5, "paved": 28.688, "wall": 27.995, "soil": 29.608, "body": 36.6, "paved_min": 28.15, "paved_max": 29.02}, {"stop_type": "Compact High #10", "stop": "IKEA", "lcz": "Compact High", "time": "10:50", "hour": 10.833, "paved": 33.4, "wall": 32.837, "soil": 33.777, "body": 36.71, "paved_min": 33.07, "paved_max": 33.65}, {"stop_type": "Open Mid #2", "stop": "Hougang Bus Depot", "lcz": "Open Mid", "time": "11:30", "hour": 11.5, "paved": 26.49, "wall": 27.46, "soil": 26.843, "body": 36.53, "paved_min": 25.72, "paved_max": 26.9}, {"stop_type": "Compact Low #11", "stop": "Tampines Drive", "lcz": "Compact Low", "time": "11:50", "hour": 11.833, "paved": 31.305, "wall": 31.48, "soil": 31.377, "body": 36.883, "paved_min": 31.1, "paved_max": 31.63}, {"stop_type": "Open High #12", "stop": "656A", "lcz": "Open High", "time": "12:00", "hour": 12.0, "paved": 27.877, "wall": 27.627, "soil": 26.788, "body": 36.322, "paved_min": 27.55, "paved_max": 28.1}, {"stop_type": "Dense Tree #13", "stop": "Coney Island", "lcz": "Dense Tree", "time": "12:20", "hour": 12.333, "paved": 28.613, "wall": 28.65, "soil": 28.392, "body": 36.382, "paved_min": 28.08, "paved_max": 29.82}], "time": {"coney": {"start": 26.687, "end": 28.613, "rise": 1.927, "r": 0.862, "slope": 0.428, "p": 0.000308937033759134, "warmer_every_day": true}, "Paved": {"r": 0.25, "slope": 0.131, "p": 0.021989441214392003}, "Wall": {"r": 0.423, "slope": 0.217, "p": 5.973895658958478e-05}, "Soil": {"r": 0.509, "slope": 0.295, "p": 7.445350219201539e-07}, "Body": {"r": 0.447, "slope": 0.1, "p": 1.9985386303272288e-05}}, "repeatability": {"mean_stop_sd": 0.392, "day_mean_range": 0.16, "day_means": {"15": 28.896, "16": 28.939, "17": 28.999, "18": 29.006, "19": 28.959, "20": 28.846}}, "surface_corr": {"Paved-Wall": 0.974, "Paved-Soil": 0.965, "Wall-Soil": 0.972, "Paved-Body": 0.38}, "cv_all": {"Paved": 9.324, "Wall": 8.35, "Soil": 9.204, "Body": 1.09}, "range_of_class_means": {"Paved": 7.926, "Wall": 6.583, "Soil": 7.444, "Body": 0.678}, "overall": {"Paved": {"mean": 28.941, "sd": 2.698}, "Wall": {"mean": 28.856, "sd": 2.41}, "Soil": {"mean": 28.81, "sd": 2.652}, "Body": {"mean": 36.399, "sd": 0.397}}, "coney_rows": [{"day": 1, "date": "15", "start": 26.2, "end": 28.75}, {"day": 2, "date": "16", "start": 27.18, "end": 28.08}, {"day": 3, "date": "17", "start": 26.3, "end": 29.82}, {"day": 4, "date": "18", "start": 27.44, "end": 28.22}, {"day": 5, "date": "19", "start": 27.0, "end": 28.21}, {"day": 6, "date": "20", "start": 26.0, "end": 28.6}], "ruler": [{"name": "Compact High (paved)", "code": "1", "group": "compact", "value": 34.458}, {"name": "Compact Low (paved)", "code": "3", "group": "compact", "value": 30.678}, {"name": "Compact Mid (paved)", "code": "2", "group": "compact", "value": 27.946}, {"name": "Open High (paved)", "code": "4", "group": "open", "value": 28.336}, {"name": "Open Mid (paved)", "code": "5", "group": "open", "value": 26.532}, {"name": "Open Low (paved)", "code": "6", "group": "open", "value": 26.987}, {"name": "Dense Tree (paved)", "code": "A", "group": "tree", "value": 27.65}, {"name": "Skin, all sites", "code": "S", "group": null, "value": 36.399}], "raw": [{"day": 1, "date": "15 November", "time": "07:50", "order": 1, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 26.2, "wall": 26.4, "soil": 26.3, "body": 35.3}, {"day": 1, "date": "15 November", "time": "08:00", "order": 2, "stop": "SIT Campus", "lcz": "Open Mid", "paved": 26.55, "wall": 27.55, "soil": 26.85, "body": 36.35}, {"day": 1, "date": "15 November", "time": "08:10", "order": 3, "stop": "PUB Site", "lcz": "Open Low", "paved": 26.95, "wall": 27.8, "soil": 26.75, "body": 36.25}, {"day": 1, "date": "15 November", "time": "08:35", "order": 4, "stop": "Twin Waterfalls", "lcz": "Compact Mid", "paved": 27.25, "wall": 27.4, "soil": 27.45, "body": 36.48}, {"day": 1, "date": "15 November", "time": "09:10", "order": 5, "stop": "Regentville", "lcz": "Compact High", "paved": 35.35, "wall": 34.7, "soil": 34.4, "body": 36.3}, {"day": 1, "date": "15 November", "time": "09:40", "order": 6, "stop": "Union House", "lcz": "Compact Low", "paved": 29.45, "wall": 29.15, "soil": 28.88, "body": 36.1}, {"day": 1, "date": "15 November", "time": "09:50", "order": 7, "stop": "178C", "lcz": "Open High", "paved": 28.75, "wall": 27.78, "soil": 27.5, "body": 36.52}, {"day": 1, "date": "15 November", "time": "10:00", "order": 8, "stop": "JTC industrial City", "lcz": "Open Low", "paved": 26.95, "wall": 27.7, "soil": 27.95, "body": 36.15}, {"day": 1, "date": "15 November", "time": "10:30", "order": 9, "stop": "UWC", "lcz": "Compact Mid", "paved": 28.9, "wall": 27.99, "soil": 29.55, "body": 36.5}, {"day": 1, "date": "15 November", "time": "10:50", "order": 10, "stop": "IKEA", "lcz": "Compact High", "paved": 33.65, "wall": 32.75, "soil": 33.62, "body": 36.55}, {"day": 1, "date": "15 November", "time": "11:30", "order": 11, "stop": "Hougang Bus Depot", "lcz": "Open Mid", "paved": 26.6, "wall": 27.55, "soil": 26.85, "body": 36.38}, {"day": 1, "date": "15 November", "time": "11:50", "order": 12, "stop": "Tampines Drive", "lcz": "Compact Low", "paved": 31.1, "wall": 31.3, "soil": 31.0, "body": 36.65}, {"day": 1, "date": "15 November", "time": "12:00", "order": 13, "stop": "656A", "lcz": "Open High", "paved": 28.1, "wall": 27.68, "soil": 27.0, "body": 36.28}, {"day": 1, "date": "15 November", "time": "12:20", "order": 14, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 28.75, "wall": 28.63, "soil": 28.22, "body": 36.45}, {"day": 2, "date": "16 November", "time": "07:50", "order": 1, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 27.18, "wall": 27.77, "soil": 26.2, "body": 35.44}, {"day": 2, "date": "16 November", "time": "08:00", "order": 2, "stop": "SIT Campus", "lcz": "Open Mid", "paved": 26.55, "wall": 26.95, "soil": 26.65, "body": 36.27}, {"day": 2, "date": "16 November", "time": "08:10", "order": 3, "stop": "PUB Site", "lcz": "Open Low", "paved": 27.14, "wall": 27.54, "soil": 26.59, "body": 37.13}, {"day": 2, "date": "16 November", "time": "08:35", "order": 4, "stop": "Twin Waterfalls", "lcz": "Compact Mid", "paved": 26.71, "wall": 26.92, "soil": 27.2, "body": 36.19}, {"day": 2, "date": "16 November", "time": "09:10", "order": 5, "stop": "Regentville", "lcz": "Compact High", "paved": 35.9, "wall": 34.95, "soil": 34.42, "body": 36.51}, {"day": 2, "date": "16 November", "time": "09:40", "order": 6, "stop": "Union House", "lcz": "Compact Low", "paved": 30.06, "wall": 28.77, "soil": 29.23, "body": 36.91}, {"day": 2, "date": "16 November", "time": "09:50", "order": 7, "stop": "178C", "lcz": "Open High", "paved": 28.71, "wall": 26.93, "soil": 27.15, "body": 36.71}, {"day": 2, "date": "16 November", "time": "10:00", "order": 8, "stop": "JTC industrial City", "lcz": "Open Low", "paved": 26.67, "wall": 28.07, "soil": 27.99, "body": 36.16}, {"day": 2, "date": "16 November", "time": "10:30", "order": 9, "stop": "UWC", "lcz": "Compact Mid", "paved": 28.77, "wall": 27.91, "soil": 29.77, "body": 36.49}, {"day": 2, "date": "16 November", "time": "10:50", "order": 10, "stop": "IKEA", "lcz": "Compact High", "paved": 33.5, "wall": 32.95, "soil": 33.52, "body": 36.46}, {"day": 2, "date": "16 November", "time": "11:30", "order": 11, "stop": "Hougang Bus Depot", "lcz": "Open Mid", "paved": 26.58, "wall": 27.89, "soil": 26.93, "body": 36.92}, {"day": 2, "date": "16 November", "time": "11:50", "order": 12, "stop": "Tampines Drive", "lcz": "Compact Low", "paved": 31.41, "wall": 31.44, "soil": 31.75, "body": 37.13}, {"day": 2, "date": "16 November", "time": "12:00", "order": 13, "stop": "656A", "lcz": "Open High", "paved": 27.88, "wall": 27.61, "soil": 27.07, "body": 36.11}, {"day": 2, "date": "16 November", "time": "12:20", "order": 14, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 28.08, "wall": 28.34, "soil": 28.59, "body": 36.22}, {"day": 3, "date": "17 November", "time": "07:50", "order": 1, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 26.3, "wall": 26.52, "soil": 25.64, "body": 35.56}, {"day": 3, "date": "17 November", "time": "08:00", "order": 2, "stop": "SIT Campus", "lcz": "Open Mid", "paved": 25.89, "wall": 27.49, "soil": 27.12, "body": 35.8}, {"day": 3, "date": "17 November", "time": "08:10", "order": 3, "stop": "PUB Site", "lcz": "Open Low", "paved": 27.74, "wall": 27.55, "soil": 27.31, "body": 36.29}, {"day": 3, "date": "17 November", "time": "08:35", "order": 4, "stop": "Twin Waterfalls", "lcz": "Compact Mid", "paved": 26.92, "wall": 27.08, "soil": 27.3, "body": 36.6}, {"day": 3, "date": "17 November", "time": "09:10", "order": 5, "stop": "Regentville", "lcz": "Compact High", "paved": 35.56, "wall": 34.8, "soil": 35.34, "body": 36.36}, {"day": 3, "date": "17 November", "time": "09:40", "order": 6, "stop": "Union House", "lcz": "Compact Low", "paved": 31.09, "wall": 29.43, "soil": 29.3, "body": 36.61}, {"day": 3, "date": "17 November", "time": "09:50", "order": 7, "stop": "178C", "lcz": "Open High", "paved": 29.16, "wall": 27.15, "soil": 28.15, "body": 36.32}, {"day": 3, "date": "17 November", "time": "10:00", "order": 8, "stop": "JTC industrial City", "lcz": "Open Low", "paved": 27.11, "wall": 27.14, "soil": 27.88, "body": 35.67}, {"day": 3, "date": "17 November", "time": "10:30", "order": 9, "stop": "UWC", "lcz": "Compact Mid", "paved": 28.15, "wall": 28.27, "soil": 29.83, "body": 36.75}, {"day": 3, "date": "17 November", "time": "10:50", "order": 10, "stop": "IKEA", "lcz": "Compact High", "paved": 33.43, "wall": 33.12, "soil": 34.37, "body": 36.81}, {"day": 3, "date": "17 November", "time": "11:30", "order": 11, "stop": "Hougang Bus Depot", "lcz": "Open Mid", "paved": 25.72, "wall": 27.27, "soil": 26.9, "body": 36.3}, {"day": 3, "date": "17 November", "time": "11:50", "order": 12, "stop": "Tampines Drive", "lcz": "Compact Low", "paved": 31.19, "wall": 31.19, "soil": 31.3, "body": 37.22}, {"day": 3, "date": "17 November", "time": "12:00", "order": 13, "stop": "656A", "lcz": "Open High", "paved": 27.91, "wall": 27.96, "soil": 26.25, "body": 36.63}, {"day": 3, "date": "17 November", "time": "12:20", "order": 14, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 29.82, "wall": 28.61, "soil": 28.37, "body": 35.83}, {"day": 4, "date": "18 November", "time": "07:50", "order": 1, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 27.44, "wall": 27.14, "soil": 26.12, "body": 35.77}, {"day": 4, "date": "18 November", "time": "08:00", "order": 2, "stop": "SIT Campus", "lcz": "Open Mid", "paved": 26.35, "wall": 27.06, "soil": 27.23, "body": 36.13}, {"day": 4, "date": "18 November", "time": "08:10", "order": 3, "stop": "PUB Site", "lcz": "Open Low", "paved": 27.32, "wall": 27.64, "soil": 27.42, "body": 36.74}, {"day": 4, "date": "18 November", "time": "08:35", "order": 4, "stop": "Twin Waterfalls", "lcz": "Compact Mid", "paved": 26.92, "wall": 27.4, "soil": 27.66, "body": 36.89}, {"day": 4, "date": "18 November", "time": "09:10", "order": 5, "stop": "Regentville", "lcz": "Compact High", "paved": 35.7, "wall": 35.12, "soil": 34.95, "body": 36.52}, {"day": 4, "date": "18 November", "time": "09:40", "order": 6, "stop": "Union House", "lcz": "Compact Low", "paved": 30.17, "wall": 29.71, "soil": 29.42, "body": 36.14}, {"day": 4, "date": "18 November", "time": "09:50", "order": 7, "stop": "178C", "lcz": "Open High", "paved": 29.01, "wall": 27.45, "soil": 27.88, "body": 36.62}, {"day": 4, "date": "18 November", "time": "10:00", "order": 8, "stop": "JTC industrial City", "lcz": "Open Low", "paved": 27.1, "wall": 27.88, "soil": 27.71, "body": 36.33}, {"day": 4, "date": "18 November", "time": "10:30", "order": 9, "stop": "UWC", "lcz": "Compact Mid", "paved": 28.52, "wall": 27.83, "soil": 28.94, "body": 36.77}, {"day": 4, "date": "18 November", "time": "10:50", "order": 10, "stop": "IKEA", "lcz": "Compact High", "paved": 33.25, "wall": 33.2, "soil": 34.09, "body": 36.82}, {"day": 4, "date": "18 November", "time": "11:30", "order": 11, "stop": "Hougang Bus Depot", "lcz": "Open Mid", "paved": 26.9, "wall": 27.41, "soil": 27.06, "body": 36.71}, {"day": 4, "date": "18 November", "time": "11:50", "order": 12, "stop": "Tampines Drive", "lcz": "Compact Low", "paved": 31.63, "wall": 31.72, "soil": 31.59, "body": 36.88}, {"day": 4, "date": "18 November", "time": "12:00", "order": 13, "stop": "656A", "lcz": "Open High", "paved": 27.55, "wall": 28.01, "soil": 27.12, "body": 36.47}, {"day": 4, "date": "18 November", "time": "12:20", "order": 14, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 28.22, "wall": 28.47, "soil": 28.13, "body": 36.9}, {"day": 5, "date": "19 November", "time": "07:50", "order": 1, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 27.0, "wall": 26.23, "soil": 25.63, "body": 35.54}, {"day": 5, "date": "19 November", "time": "08:00", "order": 2, "stop": "SIT Campus", "lcz": "Open Mid", "paved": 27.63, "wall": 26.17, "soil": 26.74, "body": 36.21}, {"day": 5, "date": "19 November", "time": "08:10", "order": 3, "stop": "PUB Site", "lcz": "Open Low", "paved": 26.46, "wall": 27.18, "soil": 26.9, "body": 36.05}, {"day": 5, "date": "19 November", "time": "08:35", "order": 4, "stop": "Twin Waterfalls", "lcz": "Compact Mid", "paved": 28.32, "wall": 27.31, "soil": 27.4, "body": 36.49}, {"day": 5, "date": "19 November", "time": "09:10", "order": 5, "stop": "Regentville", "lcz": "Compact High", "paved": 35.08, "wall": 34.89, "soil": 35.37, "body": 36.2}, {"day": 5, "date": "19 November", "time": "09:40", "order": 6, "stop": "Union House", "lcz": "Compact Low", "paved": 29.93, "wall": 29.31, "soil": 28.73, "body": 36.08}, {"day": 5, "date": "19 November", "time": "09:50", "order": 7, "stop": "178C", "lcz": "Open High", "paved": 28.27, "wall": 27.62, "soil": 26.81, "body": 36.81}, {"day": 5, "date": "19 November", "time": "10:00", "order": 8, "stop": "JTC industrial City", "lcz": "Open Low", "paved": 26.77, "wall": 27.88, "soil": 28.01, "body": 36.87}, {"day": 5, "date": "19 November", "time": "10:30", "order": 9, "stop": "UWC", "lcz": "Compact Mid", "paved": 29.02, "wall": 28.04, "soil": 29.89, "body": 36.56}, {"day": 5, "date": "19 November", "time": "10:50", "order": 10, "stop": "IKEA", "lcz": "Compact High", "paved": 33.07, "wall": 32.37, "soil": 33.29, "body": 37.12}, {"day": 5, "date": "19 November", "time": "11:30", "order": 11, "stop": "Hougang Bus Depot", "lcz": "Open Mid", "paved": 26.67, "wall": 27.21, "soil": 26.59, "body": 36.47}, {"day": 5, "date": "19 November", "time": "11:50", "order": 12, "stop": "Tampines Drive", "lcz": "Compact Low", "paved": 31.17, "wall": 31.76, "soil": 31.49, "body": 36.82}, {"day": 5, "date": "19 November", "time": "12:00", "order": 13, "stop": "656A", "lcz": "Open High", "paved": 27.82, "wall": 26.93, "soil": 26.36, "body": 36.14}, {"day": 5, "date": "19 November", "time": "12:20", "order": 14, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 28.21, "wall": 29.28, "soil": 28.91, "body": 36.39}, {"day": 6, "date": "20 November", "time": "07:50", "order": 1, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 26.0, "wall": 26.2, "soil": 26.2, "body": 35.27}, {"day": 6, "date": "20 November", "time": "08:00", "order": 2, "stop": "SIT Campus", "lcz": "Open Mid", "paved": 26.47, "wall": 27.43, "soil": 26.73, "body": 36.4}, {"day": 6, "date": "20 November", "time": "08:10", "order": 3, "stop": "PUB Site", "lcz": "Open Low", "paved": 26.83, "wall": 27.77, "soil": 26.63, "body": 36.3}, {"day": 6, "date": "20 November", "time": "08:35", "order": 4, "stop": "Twin Waterfalls", "lcz": "Compact Mid", "paved": 27.1, "wall": 27.27, "soil": 27.37, "body": 36.53}, {"day": 6, "date": "20 November", "time": "09:10", "order": 5, "stop": "Regentville", "lcz": "Compact High", "paved": 35.5, "wall": 34.93, "soil": 34.57, "body": 36.23}, {"day": 6, "date": "20 November", "time": "09:40", "order": 6, "stop": "Union House", "lcz": "Compact Low", "paved": 29.6, "wall": 29.37, "soil": 28.97, "body": 36.17}, {"day": 6, "date": "20 November", "time": "09:50", "order": 7, "stop": "178C", "lcz": "Open High", "paved": 28.87, "wall": 27.6, "soil": 27.43, "body": 36.47}, {"day": 6, "date": "20 November", "time": "10:00", "order": 8, "stop": "JTC industrial City", "lcz": "Open Low", "paved": 26.8, "wall": 27.5, "soil": 27.9, "body": 36.2}, {"day": 6, "date": "20 November", "time": "10:30", "order": 9, "stop": "UWC", "lcz": "Compact Mid", "paved": 28.77, "wall": 27.93, "soil": 29.67, "body": 36.53}, {"day": 6, "date": "20 November", "time": "10:50", "order": 10, "stop": "IKEA", "lcz": "Compact High", "paved": 33.5, "wall": 32.63, "soil": 33.77, "body": 36.5}, {"day": 6, "date": "20 November", "time": "11:30", "order": 11, "stop": "Hougang Bus Depot", "lcz": "Open Mid", "paved": 26.47, "wall": 27.43, "soil": 26.73, "body": 36.4}, {"day": 6, "date": "20 November", "time": "11:50", "order": 12, "stop": "Tampines Drive", "lcz": "Compact Low", "paved": 31.33, "wall": 31.47, "soil": 31.13, "body": 36.6}, {"day": 6, "date": "20 November", "time": "12:00", "order": 13, "stop": "656A", "lcz": "Open High", "paved": 28.0, "wall": 27.57, "soil": 26.93, "body": 36.3}, {"day": 6, "date": "20 November", "time": "12:20", "order": 14, "stop": "Coney Island", "lcz": "Dense Tree", "paved": 28.6, "wall": 28.57, "soil": 28.13, "body": 36.5}], "order": ["Compact High", "Compact Low", "Compact Mid", "Open High", "Open Mid", "Open Low", "Dense Tree"], "dates_text": "15–20 November 2026", "date_of": {"1": "15", "2": "16", "3": "17", "4": "18", "5": "19", "6": "20"}, "photos": [{"caption": "The bicycle and infrared thermometer set-up", "src": ""}, {"caption": "Coney Island (Dense Tree): start and end of the loop", "src": ""}, {"caption": "Regentville (Compact High)", "src": ""}, {"caption": "IKEA (Compact High)", "src": ""}, {"caption": "An open-set site (Open Low or Open Mid)", "src": ""}, {"caption": "Taking a paved-surface reading", "src": ""}]};
+(function () {
+  "use strict";
+  var H = window.HeatCharts;
+  function f(v, d) { return v.toFixed(d === undefined ? 1 : d); }
+  function dot(lcz) { return '<span class="dot" style="background:var(--c-' + H.groupOf(lcz) + ')"></span>'; }
+
+  document.getElementById("dates").textContent = DATA.dates_text;
+
+  var con = DATA.contrasts, cv = DATA.cv_all;
+  var tiles = [
+    ["+" + f(con["Compact High vs Dense Tree|Paved"].diff) + " °C", "Paved surfaces at compact high-rise sites were hotter than at the dense-tree site", "95% CI " + f(con["Compact High vs Dense Tree|Paved"].lo) + "–" + f(con["Compact High vs Dense Tree|Paved"].hi) + " · d = " + f(con["Compact High vs Dense Tree|Paved"].d), true],
+    ["+" + f(con["Compact Low vs Dense Tree|Paved"].diff) + " °C", "Compact low-rise sites, paved surfaces, against the dense-tree site", "95% CI " + f(con["Compact Low vs Dense Tree|Paved"].lo) + "–" + f(con["Compact Low vs Dense Tree|Paved"].hi), true],
+    [f(cv.Body) + " %", "CV of skin temperature, against " + f(cv.Wall) + "–" + f(cv.Paved) + " % for surfaces", "84 readings each", false],
+    ["+" + f(DATA.time.coney.slope, 2) + " °C/h", "Warming at Coney Island between the start and end of the loop", "r = " + f(DATA.time.coney.r, 2) + ", warmer on all 6 days", false]
+  ];
+  document.getElementById("tiles").innerHTML = tiles.map(function (t) {
+    return '<div class="tile"><div class="big' + (t[3] ? " heat" : "") + '">' + t[0] + '</div><div class="lbl">' + t[1] + '</div><div class="src">' + t[2] + '</div></div>';
+  }).join("");
+
+  document.getElementById("photos").innerHTML = DATA.photos.map(function (p) {
+    var media = p.src ? '<img src="' + p.src + '" alt="' + p.caption + '">' : '<div class="slot">Photo to be added</div>';
+    return '<figure class="photo">' + media + '<figcaption>' + p.caption + '</figcaption></figure>';
+  }).join("");
+
+  document.getElementById("cv-cap").textContent = "CV = s ÷ x̄ × 100 for all 84 readings. Across the seven classes, mean skin temperature spans only " + f(DATA.range_of_class_means.Body, 2) + " °C, while mean paved temperature spans " + f(DATA.range_of_class_means.Paved, 1) + " °C.";
+  document.getElementById("coney-cap").textContent = "Paved temperature at Coney Island at 07:50 and 12:20 on each of the six days (thin lines) and on average (thick line). Compact High and Dense Tree were visited at the same average time (10:00 and 10:05), so the headline gap is not explained by timing.";
+
+  function drawCharts() {
+    H.thermalRuler(document.getElementById("ruler"), DATA.ruler, { id: "s" });
+    H.boxPlots(document.getElementById("box"), DATA);
+    H.routeProfile(document.getElementById("route"), DATA.route);
+    H.cvBars(document.getElementById("cv"), DATA.cv_all);
+    H.coneySlope(document.getElementById("coney"), DATA.coney_rows, DATA.time.coney);
+  }
+  drawCharts();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCharts);
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawCharts); } catch (e) {}
+  new MutationObserver(drawCharts).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  H.tooltips(document.body);
+
+  function statsTable(v) {
+    var rows = DATA.order.map(function (lcz) {
+      var c = DATA.classes[lcz], s = c.stats[v];
+      return "<tr><td class='l'>" + dot(lcz) + lcz + "</td><td class='mono'>" + c.code + "</td><td>" + f(s.mean, 2) + "</td><td>" + f(s.sd, 2) + "</td><td>" + f(s.median, 2) + "</td><td>" + f(s.q1, 2) + "</td><td>" + f(s.q3, 2) + "</td><td>" + f(s.q3 - s.q1, 2) + "</td><td>" + f(s.min, 2) + "</td><td>" + f(s.max, 2) + "</td><td>" + f(s.cv, 1) + " %</td></tr>";
+    }).join("");
+    document.getElementById("stats").innerHTML = "<thead><tr><th class='l'>Class</th><th>LCZ</th><th>Mean</th><th>SD</th><th>Median</th><th>Q₁</th><th>Q₃</th><th>IQR</th><th>Min</th><th>Max</th><th>CV</th></tr></thead><tbody>" + rows + "</tbody>";
+  }
+  statsTable("Paved");
+  document.querySelectorAll("[data-v]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-v]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      statsTable(b.getAttribute("data-v"));
+    });
+  });
+
+  var names = { Paved: "Paved", Wall: "Wall", Soil: "Soil", Body: "Skin" };
+  document.getElementById("contrasts").innerHTML = "<thead><tr><th class='l'>Comparison</th><th class='l'>Variable</th><th>Difference</th><th>95% CI</th><th>Cohen's d</th></tr></thead><tbody>" +
+    Object.keys(con).map(function (k) {
+      var p = k.split("|"), c = con[k];
+      return "<tr><td class='l'>" + p[0] + "</td><td class='l'>" + names[p[1]] + "</td><td>+" + f(c.diff, 2) + "</td><td>" + f(c.lo, 2) + " to " + f(c.hi, 2) + "</td><td>" + f(c.d, 1) + "</td></tr>";
+    }).join("") + "</tbody>";
+
+  var t = DATA.time;
+  document.getElementById("timetbl").innerHTML = "<thead><tr><th class='l'>Test</th><th>r</th><th>Slope (°C/h)</th><th>p</th></tr></thead><tbody>" +
+    "<tr><td class='l'>Coney Island, paved (same site, n = 12)</td><td>" + f(t.coney.r, 3) + "</td><td>" + f(t.coney.slope, 3) + "</td><td>" + (t.coney.p < 0.001 ? "< 0.001" : f(t.coney.p, 3)) + "</td></tr>" +
+    ["Paved", "Wall", "Soil", "Body"].map(function (v) {
+      return "<tr><td class='l'>Within-class, " + names[v].toLowerCase() + " (n = 84)</td><td>" + f(t[v].r, 3) + "</td><td>" + f(t[v].slope, 3) + "</td><td>" + (t[v].p < 0.001 ? "< 0.001" : f(t[v].p, 3)) + "</td></tr>";
+    }).join("") + "</tbody>";
+
+  var chips = document.getElementById("dayChips"), day = 0;
+  var labels = ["All days"].concat([1, 2, 3, 4, 5, 6].map(function (d) { return "Day " + d + " · " + DATA.date_of[d]; }));
+  chips.innerHTML = labels.map(function (l, i) {
+    return '<button class="chip" id="day-' + i + '" data-day="' + i + '" aria-pressed="' + (i === 0) + '">' + l + "</button>";
+  }).join("") + '<button class="btn" id="copyCsv">Copy CSV</button>';
+  function rawTable() {
+    var rows = DATA.raw.filter(function (r) { return !day || r.day === day; });
+    document.getElementById("raw").innerHTML = "<thead><tr><th>Day</th><th class='l'>Date</th><th>Time</th><th>Stop</th><th class='l'>Site</th><th class='l'>Class</th><th>Paved</th><th>Wall</th><th>Soil</th><th>Skin</th></tr></thead><tbody>" +
+      rows.map(function (r) {
+        return "<tr><td>" + r.day + "</td><td class='l'>" + r.date + "</td><td class='mono'>" + r.time + "</td><td>" + r.order + "</td><td class='l'>" + r.stop + "</td><td class='l'>" + dot(r.lcz) + r.lcz + "</td><td>" + f(r.paved, 2) + "</td><td>" + f(r.wall, 2) + "</td><td>" + f(r.soil, 2) + "</td><td>" + f(r.body, 2) + "</td></tr>";
+      }).join("") + "</tbody>";
+  }
+  rawTable();
+  chips.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-day]");
+    if (!b) return;
+    day = Number(b.getAttribute("data-day"));
+    chips.querySelectorAll("[data-day]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    rawTable();
+  });
+  document.getElementById("copyCsv").addEventListener("click", function () {
+    var btn = this;
+    var csv = "day,date,time,stop_order,site,lcz,paved_C,wall_C,soil_C,skin_C\n" + DATA.raw.map(function (r) {
+      return [r.day, r.date, r.time, r.order, '"' + r.stop + '"', r.lcz, r.paved, r.wall, r.soil, r.body].join(",");
+    }).join("\n");
+    function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = "Copy CSV"; }, 2000); }
+    try {
+      navigator.clipboard.writeText(csv).then(function () { done("Copied"); }, function () { fallback(); });
+    } catch (e) { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = csv; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done("Copied"); } catch (e2) { done("Select and copy manually"); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+
+</html>
