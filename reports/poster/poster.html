@@ -79,26 +79,21 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
 .stat span { font-size: 15pt; color: var(--ink2); line-height: 1.25; display: block; }
 
 /* Map placeholder */
-.map { flex: 0 0 auto; height: 212mm; background: var(--surface); border: 1px solid var(--line); border-radius: 5mm; display: grid; grid-template-rows: auto 1fr auto; padding: 6mm 7mm; gap: 3mm; }
-.mapbody { display: grid; grid-template-columns: auto 1fr; gap: 5mm; min-height: 0; }
-.mapbody img { height: 100%; max-height: 172mm; width: auto; border-radius: 3mm; border: 1px solid var(--line); display: block; }
-.map .ph { display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 18pt; }
-.stops { font-size: 13.5pt; line-height: 1.55; align-self: center; margin: 0; padding: 0; list-style: none; }
-.stops li { break-inside: avoid; display: flex; gap: 2.5mm; align-items: baseline; }
-.stops .n { display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; color: var(--on-accent); font-weight: 700; font-size: 12pt; flex: 0 0 auto; transform: translateY(1mm); }
-.stops .t { font-family: var(--font-mono); color: var(--ink2); font-size: 13pt; }
+.map { flex: 1 1 0; background: var(--surface); border: 1px solid var(--line); border-radius: 5mm; display: grid; grid-template-rows: auto 1fr auto; padding: 6mm 7mm; gap: 3mm; min-height: 0; }
+.mapbody { min-height: 0; display: grid; place-items: center; }
+.mapbody img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 3mm; border: 1px solid var(--line); display: block; }
+.stops { columns: 2; column-gap: 8mm; font-size: 16pt; line-height: 1.5; margin: 0; padding: 0; list-style: none; }
+.stops li { break-inside: avoid; display: flex; gap: 2.5mm; align-items: baseline; margin-bottom: 1mm; }
+.stops .n { display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 50%; color: var(--on-accent); font-weight: 700; font-size: 13pt; flex: 0 0 auto; transform: translateY(1.2mm); }
+.stops .t { font-family: var(--font-mono); color: var(--ink2); font-size: 14pt; }
+.stops .z { color: var(--muted); font-size: 13pt; }
 
 /* Footer */
-.foot { display: grid; grid-template-columns: 1.55fr 1fr 0.85fr 0.95fr 190mm; gap: 12mm; border-top: 0.6mm solid var(--ink); padding-top: 6mm; }
+.foot { display: grid; grid-template-columns: 1.55fr 1fr 0.9fr 1.15fr; gap: 14mm; border-top: 0.6mm solid var(--ink); padding-top: 6mm; }
 .foot h2 { font-size: 26pt; }
 .foot ul, .foot p { font-size: 16.5pt; line-height: 1.32; }
 .concl li b { font-weight: 600; }
 .refs { font-size: 13.5pt !important; line-height: 1.3 !important; display: flex; flex-direction: column; gap: 2mm; }
-.qr { display: grid; grid-template-columns: 62mm 1fr; gap: 5mm; align-items: start; }
-.qr .code { width: 62mm; height: 62mm; background: #fff; padding: 3mm; border-radius: 2mm; border: 1px solid var(--line); }
-.qr .code svg { width: 100%; height: 100%; display: block; }
-.qr p { font-size: 16pt; line-height: 1.3; }
-.qr .url { font-family: var(--font-mono); font-size: 10.5pt; color: var(--ink2); word-break: break-all; margin-top: 2mm; }
 .ack { font-size: 12pt; color: var(--muted); line-height: 1.3; margin-top: 3mm; }
 .fix { background: #fff1a8; padding: 0 1.5mm; border-radius: 1mm; }
 </style>
@@ -142,14 +137,16 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
         </ul>
       </div>
       <div class="block">
-        <h2>Site types <small>mean ± SD, °C</small></h2>
-        <table id="sitetbl"></table>
-        <p class="note">Classes after Stewart &amp; Oke (2012). Sample SD (n − 1) of 12 readings. Dense Tree is one site, Coney Island, visited twice.</p>
+        <h2>What is a Local Climate Zone?</h2>
+        <p>Stewart &amp; Oke (2012) sort land into zones with similar building height, spacing, surface cover and materials. <b>Compact</b> zones (1–3) are dense blocks with few trees; <b>open</b> zones (4–6) have buildings spread out with plants between them; zone <b>A</b> is dense trees. Each class here was sampled at 2 stops.</p>
       </div>
-      <div class="panel">
-        <h2>Skin barely moves</h2>
-        <div id="cv"></div>
-        <p class="cap" id="cvcap"></p>
+      <div class="block">
+        <h2>The 14 stops <small>in visiting order</small></h2>
+        <ol class="stops" id="stops"></ol>
+      </div>
+      <div class="block">
+        <h2>Data quality</h2>
+        <div class="stat-row" id="quality"></div>
       </div>
     </div>
 
@@ -164,7 +161,7 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
       <div class="panel" style="flex: 1 1 0;">
         <h2>Along the route <small>paved surface, in visiting order</small></h2>
         <div id="route"></div>
-        <p class="cap">Line: mean of six rides. Band: lowest to highest reading at each stop. Stop numbers match the map.</p>
+        <p class="cap">Line: mean of six rides. Band: lowest to highest reading at each stop. Stop numbers match the stop list.</p>
       </div>
     </div>
 
@@ -174,18 +171,13 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
         <h2>The route <small>one loop, ridden six times</small></h2>
         <div class="mapbody">
           <img src="route_map.webp" alt="Map of the cycling loop through Punggol, Sengkang, Hougang, Paya Lebar and Tampines">
-          <ol class="stops" id="stops"></ol>
         </div>
-        <p class="note">Base map: Google Maps. Numbers follow the visiting order.</p>
+        <p class="note">Base map: Google Maps. The loop runs through Punggol, Sengkang, Hougang, Paya Lebar and Tampines.</p>
       </div>
       <div class="panel">
         <h2>Checking the clock</h2>
         <div id="coney"></div>
         <p class="cap" id="coneycap"></p>
-      </div>
-      <div class="block">
-        <h2>Data quality</h2>
-        <div class="stat-row" id="quality"></div>
       </div>
     </div>
   </div>
@@ -218,15 +210,7 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
         <p>Stewart, I. D. &amp; Oke, T. R. (2012). Local Climate Zones for urban temperature studies. Bull. Amer. Meteor. Soc., 93, 1879–1900.</p>
         <p>Royal Meteorological Society, MetLink. Urban heat island: introduction (fieldwork resource).</p>
       </div>
-    </div>
-    <div class="qr">
-      <div class="code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 290" class="segno"><path transform="scale(10)" class="qrline" stroke="#10201b" d="M0 0.5h7m1 0h2m6 0h1m2 0h2m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h3m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h4m6 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m1 0h1m1 0h1m4 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h2m1 0h2m2 0h4m-19 1h1m1 0h2m1 0h3m1 0h2m3 0h5m3 0h1m2 0h1m1 0h2m-28 1h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h4m3 0h1m-29 1h2m2 0h5m1 0h1m1 0h1m3 0h1m3 0h1m1 0h1m1 0h1m1 0h2m-27 1h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m5 0h1m-26 1h5m3 0h1m1 0h1m3 0h3m3 0h1m1 0h2m-25 1h1m1 0h1m6 0h6m2 0h1m2 0h1m3 0h3m-29 1h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h5m1 0h3m1 0h3m-24 1h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h3m6 0h1m-28 1h1m1 0h5m1 0h4m2 0h2m2 0h1m1 0h2m1 0h3m1 0h1m-25 1h1m3 0h3m2 0h2m1 0h2m3 0h1m2 0h1m1 0h3m-28 1h1m1 0h1m1 0h1m1 0h1m1 0h4m3 0h1m1 0h1m4 0h3m1 0h1m-24 1h1m3 0h1m1 0h2m3 0h2m1 0h3m1 0h1m1 0h1m2 0h1m-26 1h1m1 0h1m1 0h5m3 0h1m2 0h3m1 0h7m-19 1h1m1 0h4m2 0h3m1 0h1m3 0h5m-29 1h7m1 0h3m1 0h2m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m1 0h1m6 0h1m1 0h1m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h4m2 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m4 0h8m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h1m1 0h4m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h3m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-28 1h7m1 0h2m1 0h2m2 0h1m2 0h6m1 0h1m1 0h1"/></svg>
-</div>
-      <div>
-        <p><b>Scan for the raw data,</b> the full analysis and fieldwork photos.</p>
-        <div class="url">https://sakshamsingh-star.github.io/agu/</div>
-        <p class="ack">Analysis in Python (pandas, SciPy); key values checked by hand and on a TI-84. Drafting and layout assisted by AI (Claude).</p>
-      </div>
+      <p class="ack">Analysis in Python (pandas, SciPy); key values checked by hand and on a TI-84. Drafting and layout assisted by AI (Claude).</p>
     </div>
   </footer>
 </div>
@@ -502,14 +486,6 @@ var DATA = {"n": 84, "classes": {"Compact High": {"code": "1", "stops": ["IKEA",
       '<div class="mini"><b>+' + f(con["Compact High vs Dense Tree|Body"].diff) + ' °C</b><span>skin</span></div>' +
     '</div>';
 
-  document.getElementById("sitetbl").innerHTML =
-    "<thead><tr><th class='l'>Class</th><th>LCZ</th><th>Paved</th><th>Wall</th><th>Soil</th><th>Skin</th></tr></thead><tbody>" +
-    DATA.order.map(function (lcz) {
-      var c = DATA.classes[lcz], s = c.stats;
-      function ms(v) { return f(s[v].mean) + " ± " + f(s[v].sd); }
-      return "<tr><td class='l'>" + dot(lcz) + lcz + "</td><td class='code'>" + c.code + "</td><td>" + ms("Paved") + "</td><td>" + ms("Wall") + "</td><td>" + ms("Soil") + "</td><td>" + ms("Body") + "</td></tr>";
-    }).join("") + "</tbody>";
-
   var rep = DATA.repeatability;
   document.getElementById("quality").innerHTML =
     '<div class="stat"><b>' + f(rep.mean_stop_sd, 2) + ' °C</b><span>typical day-to-day SD of a stop\'s paved reading</span></div>' +
@@ -518,11 +494,9 @@ var DATA = {"n": 84, "classes": {"Compact High": {"code": "1", "stops": ["IKEA",
     '<div class="stat"><b>r = ' + f(DATA.surface_corr["Paved-Wall"], 2) + '</b><span>paved and wall stop means move together (soil: ' + f(DATA.surface_corr["Paved-Soil"], 2) + ')</span></div>';
 
   document.getElementById("stops").innerHTML = DATA.route.map(function (r, i) {
-    return '<li><span class="n" style="background:var(--c-' + H.groupOf(r.lcz) + ')">' + (i + 1) + '</span><span><span class="t">' + r.time + '</span> ' + r.stop + '</span></li>';
+    return '<li><span class="n" style="background:var(--c-' + H.groupOf(r.lcz) + ')">' + (i + 1) + '</span><span><span class="t">' + r.time + '</span> ' + r.stop + ' <span class="z">LCZ ' + DATA.classes[r.lcz].code + '</span></span></li>';
   }).join("");
 
-  var rc = DATA.range_of_class_means, cv = DATA.cv_all;
-  document.getElementById("cvcap").textContent = "Coefficient of variation (s ÷ x̄ × 100) of all 84 readings. Across classes, mean skin temperature spans only " + f(rc.Body, 2) + " °C against " + f(rc.Paved) + " °C for paved surfaces.";
   var cy = DATA.time.coney;
   document.getElementById("coneycap").textContent = "Coney Island warmed on all 6 days between the start and end of the loop. Compact High and Dense Tree share the same average visit time (10:00 and 10:05), so timing does not explain the headline gap; smaller gaps between open classes could be partly timing.";
 
@@ -537,7 +511,6 @@ var DATA = {"n": 84, "classes": {"Compact High": {"code": "1", "stops": ["IKEA",
     H.thermalRuler(document.getElementById("ruler"), DATA.ruler, { id: "p", width: 2100, height: 130, barY: 82 });
     H.boxPlots(document.getElementById("box"), DATA, { height: 470 });
     H.routeProfile(document.getElementById("route"), DATA.route, { height: 360 });
-    H.cvBars(document.getElementById("cv"), DATA.cv_all, { height: 185 });
     H.coneySlope(document.getElementById("coney"), DATA.coney_rows, DATA.time.coney, { height: 215 });
     document.documentElement.setAttribute("data-ready", "1");
   }
