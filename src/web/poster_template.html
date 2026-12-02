@@ -81,7 +81,9 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
 /* Map placeholder */
 .map { flex: 1 1 0; background: var(--surface); border: 1px solid var(--line); border-radius: 5mm; display: grid; grid-template-rows: auto 1fr auto; padding: 6mm 7mm; gap: 3mm; min-height: 0; }
 .mapbody { min-height: 0; display: grid; place-items: center; }
-.mapbody img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 3mm; border: 1px solid var(--line); display: block; }
+.mapframe { max-width: 100%; max-height: 100%; min-height: 0; padding: 3.5mm; background: #ffffff; border: 0.9mm solid var(--ink); border-radius: 5mm;
+  box-shadow: 0 2.5mm 7mm rgba(16, 32, 27, 0.18), 0 0 0 2.2mm var(--surface), 0 0 0 2.6mm var(--line); display: grid; }
+.mapframe img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 2.5mm; display: block; min-height: 0; }
 .stops { columns: 2; column-gap: 8mm; font-size: 16pt; line-height: 1.5; margin: 0; padding: 0; list-style: none; }
 .stops li { break-inside: avoid; display: flex; gap: 2.5mm; align-items: baseline; margin-bottom: 1mm; }
 .stops .n { display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 50%; color: var(--on-accent); font-weight: 700; font-size: 13pt; flex: 0 0 auto; transform: translateY(1.2mm); }
@@ -94,6 +96,15 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
 .foot ul, .foot p { font-size: 16.5pt; line-height: 1.32; }
 .concl li b { font-weight: 600; }
 .refs { font-size: 13.5pt !important; line-height: 1.3 !important; display: flex; flex-direction: column; gap: 2mm; }
+.tvf { font-size: 14.5pt; line-height: 1.28; font-variant-numeric: normal; }
+.tvf th { font-size: 12.5pt; padding: 1mm 2mm 1.5mm; }
+.tvf td { white-space: normal; vertical-align: top; padding: 2mm; }
+.tvf td.th { font-weight: 600; width: 30%; }
+.tvf td:last-child { width: 1%; white-space: nowrap; }
+.verdict { display: inline-block; font-size: 12pt; font-weight: 600; padding: 0.6mm 2.5mm; border-radius: 10mm; }
+.verdict.yes { background: #d9f2e7; color: #0d6b48; }
+.verdict.part { background: #fde8c8; color: #8a4b00; }
+.verdict.no { background: #fadad3; color: #9c2d14; }
 .ack { font-size: 12pt; color: var(--muted); line-height: 1.3; margin-top: 3mm; }
 .fix { background: #fff1a8; padding: 0 1.5mm; border-radius: 1mm; }
 </style>
@@ -138,15 +149,15 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
       </div>
       <div class="block">
         <h2>What is a Local Climate Zone?</h2>
-        <p>Stewart &amp; Oke (2012) sort land into zones with similar building height, spacing, surface cover and materials. <b>Compact</b> zones (1–3) are dense blocks with few trees; <b>open</b> zones (4–6) have buildings spread out with plants between them; zone <b>A</b> is dense trees. Each class here was sampled at 2 stops.</p>
+        <p>Stewart &amp; Oke (2012) sort land into zones with similar building height, spacing, surface cover and materials. <b>Compact</b> zones (1–3) are dense blocks with few trees; <b>open</b> zones (4–6) have buildings spread out with plants between them; zone <b>A</b> is dense trees.</p>
       </div>
       <div class="block">
         <h2>The 14 stops <small>in visiting order</small></h2>
         <ol class="stops" id="stops"></ol>
       </div>
       <div class="block">
-        <h2>Data quality</h2>
-        <div class="stat-row" id="quality"></div>
+        <h2>Theory vs what we found</h2>
+        <table class="tvf" id="tvf"></table>
       </div>
     </div>
 
@@ -170,7 +181,7 @@ td.code { font-family: var(--font-mono); color: var(--ink2); text-align: center;
       <div class="map">
         <h2>The route <small>one loop, ridden six times</small></h2>
         <div class="mapbody">
-          <img src="route_map.webp" alt="Map of the cycling loop through Punggol, Sengkang, Hougang, Paya Lebar and Tampines">
+          <div class="mapframe"><img src="route_map.webp" alt="Map of the cycling loop through Punggol, Sengkang, Hougang, Paya Lebar and Tampines"></div>
         </div>
         <p class="note">Base map: Google Maps. The loop runs through Punggol, Sengkang, Hougang, Paya Lebar and Tampines.</p>
       </div>
@@ -238,12 +249,23 @@ var DATA = /*__DATA__*/;
       '<div class="mini"><b>+' + f(con["Compact High vs Dense Tree|Body"].diff) + ' °C</b><span>skin</span></div>' +
     '</div>';
 
-  var rep = DATA.repeatability;
-  document.getElementById("quality").innerHTML =
-    '<div class="stat"><b>' + f(rep.mean_stop_sd, 2) + ' °C</b><span>typical day-to-day SD of a stop\'s paved reading</span></div>' +
-    '<div class="stat"><b>' + f(rep.day_mean_range, 2) + ' °C</b><span>gap between the warmest and coolest ride averages</span></div>' +
-    '<div class="stat"><b>84 / 84</b><span>rows kept: no missing, duplicate or impossible values</span></div>' +
-    '<div class="stat"><b>r = ' + f(DATA.surface_corr["Paved-Wall"], 2) + '</b><span>paved and wall stop means move together (soil: ' + f(DATA.surface_corr["Paved-Soil"], 2) + ')</span></div>';
+  (function () {
+    function pm(l) { return DATA.classes[l].stats.Paved.mean; }
+    function avg(a) { return a.reduce(function (s, l) { return s + pm(l); }, 0) / a.length; }
+    var comp = avg(["Compact High", "Compact Mid", "Compact Low"]), open = avg(["Open High", "Open Mid", "Open Low"]);
+    var rank = DATA.order.slice().sort(function (a, b) { return pm(a) - pm(b); }).indexOf("Dense Tree") + 1;
+    var sc = DATA.surface_corr, rs = [sc["Paved-Wall"], sc["Paved-Soil"], sc["Wall-Soil"]];
+    var rc = DATA.range_of_class_means, cy = DATA.time.coney;
+    var V = { y: ["yes", "Supported"], p: ["part", "Partly"], n: ["no", "Not supported"] };
+    var rows = [
+      ["Compact zones are warmer than open zones", "Compact classes averaged " + f(comp) + " °C, open classes " + f(open) + " °C (+" + f(comp - open) + " °C).", "y"],
+      ["Dense trees are the coolest zone", "Dense Tree was only " + ["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th"][rank] + " coolest of 7 (" + f(pm("Dense Tree")) + " °C). Its 12:20 visit adds warmth; at 07:50 it read " + f(cy.start) + " °C, level with the open sites.", "p"],
+      ["Taller compact buildings trap more heat", "Compact High was hottest (" + f(pm("Compact High")) + " °C), but Compact Mid (" + f(pm("Compact Mid")) + ") was cooler than Compact Low (" + f(pm("Compact Low")) + ").", "p"],
+      ["Skin stays steady wherever you stand", "Class means of skin span " + f(rc.Body, 2) + " °C, against " + f(rc.Paved) + " °C for paved surfaces.", "y"]
+    ];
+    document.getElementById("tvf").innerHTML = "<thead><tr><th class='l'>Theory predicts</th><th class='l'>What we found</th><th></th></tr></thead><tbody>" +
+      rows.map(function (r) { var v = V[r[2]]; return "<tr><td class='l th'>" + r[0] + "</td><td class='l'>" + r[1].replace(/ °C/g, "&nbsp;°C") + "</td><td><span class='verdict " + v[0] + "'>" + v[1] + "</span></td></tr>"; }).join("") + "</tbody>";
+  })();
 
   document.getElementById("stops").innerHTML = DATA.route.map(function (r, i) {
     return '<li><span class="n" style="background:var(--c-' + H.groupOf(r.lcz) + ')">' + (i + 1) + '</span><span><span class="t">' + r.time + '</span> ' + r.stop + ' <span class="z">LCZ ' + DATA.classes[r.lcz].code + '</span></span></li>';
